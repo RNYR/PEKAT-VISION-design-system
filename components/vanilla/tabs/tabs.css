@@ -1,0 +1,44 @@
+@import url('../../../tokens/tokens.css');
+
+.pkv-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.pkv-tabs__list {
+  display: flex;
+  border-bottom: 1px solid var(--pkv-border);
+  gap: var(--pkv-space-xs);
+}
+
+.pkv-tabs__tab {
+  padding: var(--pkv-space-md) var(--pkv-space-lg);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--pkv-font-family);
+  font-size: var(--pkv-font-size-base);
+  font-weight: var(--pkv-font-weight-medium);
+  color: var(--pkv-text-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+
+.pkv-tabs__tab:hover {
+  color: var(--pkv-text-primary);
+}
+
+.pkv-tabs__tab--active {
+  color: var(--pkv-accent);
+  border-bottom-color: var(--pkv-accent);
+}
+
+.pkv-tabs__panel {
+  padding: var(--pkv-space-lg);
+  display: none;
+}
+
+.pkv-tabs__panel--active {
+  display: block;
+}

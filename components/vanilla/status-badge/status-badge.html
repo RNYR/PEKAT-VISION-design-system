@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Badge — PEKAT VISION Design System</title>
+  <link rel="stylesheet" href="status-badge.css">
+  <style>
+    body {
+      font-family: var(--pkv-font-family);
+      background: rgb(247, 250, 253);
+      padding: 40px;
+    }
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .preview-label {
+      width: 120px;
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <h1 style="font-size: var(--pkv-font-size-lg); color: var(--pkv-text-primary); margin-bottom: 24px;">Status Badge</h1>
+
+  <div class="preview-row">
+    <span class="preview-label">Feasibility</span>
+    <span class="pkv-status-badge pkv-status-badge--feas">Feasibility</span>
+  </div>
+  <div class="preview-row">
+    <span class="preview-label">Development</span>
+    <span class="pkv-status-badge pkv-status-badge--devel">Development</span>
+  </div>
+  <div class="preview-row">
+    <span class="preview-label">Sales</span>
+    <span class="pkv-status-badge pkv-status-badge--sales">Sales</span>
+  </div>
+  <div class="preview-row">
+    <span class="preview-label">Customer</span>
+    <span class="pkv-status-badge pkv-status-badge--onsite">Customer</span>
+  </div>
+  <div class="preview-row">
+    <span class="preview-label">Loaned</span>
+    <span class="pkv-status-badge pkv-status-badge--loaned">Loaned</span>
+  </div>
+  <div class="preview-row">
+    <span class="preview-label">Custom</span>
+    <span class="pkv-status-badge pkv-status-badge--custom">Custom</span>
+  </div>
+
+  <script type="module">
+    import { createStatusBadge, statusClassFromLabel } from './status-badge.js';
+
+    // Demonstrate JS API
+    const demoContainer = document.createElement('div');
+    demoContainer.style.marginTop = '32px';
+    demoContainer.innerHTML = '<h2 style="font-size: var(--pkv-font-size-md); color: var(--pkv-text-primary); margin-bottom: 16px;">Generated via JS</h2>';
+    document.body.appendChild(demoContainer);
+
+    const labels = ['Feasibility', 'Development', 'Sales', 'Customer', 'Loaned'];
+    labels.forEach(label => {
+      const row = document.createElement('div');
+      row.className = 'preview-row';
+      row.innerHTML = `<span class="preview-label">${label}</span>`;
+      row.appendChild(createStatusBadge(label));
+      demoContainer.appendChild(row);
+    });
+
+    // Custom badge
+    const customRow = document.createElement('div');
+    customRow.className = 'preview-row';
+    customRow.innerHTML = '<span class="preview-label">Custom JS</span>';
+    customRow.appendChild(createStatusBadge('Custom', 'custom'));
+    demoContainer.appendChild(customRow);
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+@import url('../tokens/tokens.css');
+
+/* ========================================
+   SPACING UTILITIES
+   ======================================== */
+
+/* Margin */
+.pkv-m-xs { margin: var(--pkv-space-xs); }
+.pkv-m-sm { margin: var(--pkv-space-sm); }
+.pkv-m-md { margin: var(--pkv-space-md); }
+.pkv-m-lg { margin: var(--pkv-space-lg); }
+.pkv-m-xl { margin: var(--pkv-space-xl); }
+.pkv-m-2xl { margin: var(--pkv-space-2xl); }
+.pkv-m-3xl { margin: var(--pkv-space-3xl); }
+.pkv-m-4xl { margin: var(--pkv-space-4xl); }
+.pkv-m-5xl { margin: var(--pkv-space-5xl); }
+
+/* Padding */
+.pkv-p-xs { padding: var(--pkv-space-xs); }
+.pkv-p-sm { padding: var(--pkv-space-sm); }
+.pkv-p-md { padding: var(--pkv-space-md); }
+.pkv-p-lg { padding: var(--pkv-space-lg); }
+.pkv-p-xl { padding: var(--pkv-space-xl); }
+.pkv-p-2xl { padding: var(--pkv-space-2xl); }
+.pkv-p-3xl { padding: var(--pkv-space-3xl); }
+.pkv-p-4xl { padding: var(--pkv-space-4xl); }
+.pkv-p-5xl { padding: var(--pkv-space-5xl); }
+
+/* Gap */
+.pkv-gap-xs { gap: var(--pkv-space-xs); }
+.pkv-gap-sm { gap: var(--pkv-space-sm); }
+.pkv-gap-md { gap: var(--pkv-space-md); }
+.pkv-gap-lg { gap: var(--pkv-space-lg); }
+.pkv-gap-xl { gap: var(--pkv-space-xl); }
+.pkv-gap-2xl { gap: var(--pkv-space-2xl); }
+.pkv-gap-3xl { gap: var(--pkv-space-3xl); }
+.pkv-gap-4xl { gap: var(--pkv-space-4xl); }
+.pkv-gap-5xl { gap: var(--pkv-space-5xl); }

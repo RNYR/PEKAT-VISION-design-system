@@ -1,0 +1,66 @@
+@import url('../../../tokens/tokens.css');
+
+.pkv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border-radius: var(--pkv-radius-lg);
+  font-family: var(--pkv-font-family);
+  font-size: var(--pkv-font-size-base);
+  font-weight: var(--pkv-font-weight-semibold);
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  transition: background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  line-height: var(--pkv-line-height);
+}
+
+/* Primary variant */
+.pkv-button--primary {
+  background: var(--pkv-accent);
+  color: #fff;
+}
+
+.pkv-button--primary:hover:not(:disabled) {
+  background: rgb(8, 130, 180);
+}
+
+/* Danger variant */
+.pkv-button--danger {
+  background: var(--pkv-error);
+  color: #fff;
+}
+
+.pkv-button--danger:hover:not(:disabled) {
+  background: var(--pkv-error-hover);
+}
+
+/* Secondary variant */
+.pkv-button--secondary {
+  background: rgba(3, 46, 63, 0.12);
+  color: rgba(3, 46, 63, 0.85);
+  border: 1px solid rgba(3, 46, 63, 0.18);
+}
+
+.pkv-button--secondary:hover:not(:disabled) {
+  background: rgba(3, 46, 63, 0.2);
+}
+
+/* Subtle variant */
+.pkv-button--subtle {
+  background: rgba(3, 46, 63, 0.12);
+  color: rgba(3, 46, 63, 0.85);
+  border: 1px solid rgba(3, 46, 63, 0.18);
+}
+
+.pkv-button--subtle:hover:not(:disabled) {
+  background: rgba(3, 46, 63, 0.2);
+}
+
+/* Disabled state */
+.pkv-button:disabled,
+.pkv-button.pkv-button--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

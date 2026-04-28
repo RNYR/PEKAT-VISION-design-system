@@ -1,0 +1,22 @@
+@import url('../tokens/tokens.css');
+
+/* ========================================
+   LAYOUT UTILITIES
+   ======================================== */
+
+.pkv-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pkv-grid-header {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 600px) 1fr;
+  gap: 12px;
+}
+
+.pkv-container {
+  width: min(var(--pkv-max-content-width), 100%);
+  margin: 0 auto;
+}

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION Design Tokens Preview</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Dogfooding: base layout uses tokens */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--pkv-font-family);
+      font-size: var(--pkv-font-size-base);
+      line-height: var(--pkv-line-height);
+      color: var(--pkv-text-primary);
+      background: var(--pkv-bg);
+      padding: var(--pkv-space-5xl) var(--pkv-space-lg);
+      max-width: var(--pkv-max-content-width);
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: var(--pkv-font-size-lg);
+      font-weight: var(--pkv-font-weight-bold);
+      color: var(--pkv-card);
+      margin-bottom: var(--pkv-space-sm);
+    }
+
+    .subtitle {
+      font-size: var(--pkv-font-size-md);
+      color: var(--pkv-accent);
+      margin-bottom: var(--pkv-space-3xl);
+    }
+
+    section {
+      background: var(--pkv-card);
+      border-radius: var(--pkv-radius-xl);
+      padding: var(--pkv-space-3xl);
+      margin-bottom: var(--pkv-space-3xl);
+      box-shadow: var(--pkv-shadow-sm);
+    }
+
+    section h2 {
+      font-size: var(--pkv-font-size-md);
+      font-weight: var(--pkv-font-weight-semibold);
+      color: var(--pkv-text-primary);
+      margin-bottom: var(--pkv-space-lg);
+      padding-bottom: var(--pkv-space-sm);
+      border-bottom: 1px solid var(--pkv-border);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--pkv-space-lg);
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pkv-space-xs);
+    }
+
+    .swatch-color {
+      height: 80px;
+      border-radius: var(--pkv-radius-md);
+      border: 1px solid var(--pkv-border);
+    }
+
+    .swatch-name {
+      font-size: var(--pkv-font-size-sm);
+      font-weight: var(--pkv-font-weight-medium);
+      color: var(--pkv-text-primary);
+    }
+
+    .swatch-value {
+      font-size: var(--pkv-font-size-xs);
+      color: var(--pkv-text-muted);
+      font-family: monospace;
+    }
+
+    /* Brand swatches */
+    .swatch-bg { background: var(--pkv-bg); }
+    .swatch-accent { background: var(--pkv-accent); }
+    .swatch-card { background: var(--pkv-card); }
+
+    /* Status swatches */
+    .swatch-feas { background: var(--pkv-status-feas); }
+    .swatch-devel { background: var(--pkv-status-devel); }
+    .swatch-sales { background: var(--pkv-status-sales); }
+    .swatch-onsite { background: var(--pkv-status-onsite); }
+    .swatch-loaned { background: var(--pkv-status-loaned); }
+
+    /* Feedback swatches */
+    .swatch-error { background: var(--pkv-error); }
+    .swatch-error-hover { background: var(--pkv-error-hover); }
+    .swatch-success { background: var(--pkv-success); }
+    .swatch-success-hover { background: var(--pkv-success-hover); }
+
+    /* Typography samples */
+    .type-sample {
+      margin-bottom: var(--pkv-space-md);
+    }
+
+    .type-label {
+      font-size: var(--pkv-font-size-xs);
+      color: var(--pkv-text-muted);
+      font-family: monospace;
+      margin-bottom: var(--pkv-space-xs);
+    }
+
+    .type-xs  { font-size: var(--pkv-font-size-xs); }
+    .type-sm  { font-size: var(--pkv-font-size-sm); }
+    .type-base{ font-size: var(--pkv-font-size-base); }
+    .type-md  { font-size: var(--pkv-font-size-md); }
+    .type-lg  { font-size: var(--pkv-font-size-lg); }
+
+    .weight-normal   { font-weight: var(--pkv-font-weight-normal); }
+    .weight-medium   { font-weight: var(--pkv-font-weight-medium); }
+    .weight-semibold { font-weight: var(--pkv-font-weight-semibold); }
+    .weight-bold     { font-weight: var(--pkv-font-weight-bold); }
+
+    /* Shadow samples */
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--pkv-space-xl);
+    }
+
+    .shadow-box {
+      height: 80px;
+      background: var(--pkv-card);
+      border-radius: var(--pkv-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+      border: 1px solid var(--pkv-border-light);
+    }
+
+    .shadow-sm { box-shadow: var(--pkv-shadow-sm); }
+    .shadow-md { box-shadow: var(--pkv-shadow-md); }
+    .shadow-lg { box-shadow: var(--pkv-shadow-lg); }
+    .shadow-xl { box-shadow: var(--pkv-shadow-xl); }
+
+    /* Spacing scale */
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: var(--pkv-space-sm);
+      margin-bottom: var(--pkv-space-sm);
+    }
+
+    .space-bar {
+      background: var(--pkv-accent);
+      border-radius: var(--pkv-radius-sm);
+      height: 20px;
+    }
+
+    .space-label {
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+      width: 100px;
+      flex-shrink: 0;
+    }
+
+    /* Border and text color samples */
+    .text-sample {
+      padding: var(--pkv-space-md);
+      border-radius: var(--pkv-radius-md);
+      background: var(--pkv-card);
+      border: 1px solid var(--pkv-border);
+      margin-bottom: var(--pkv-space-sm);
+    }
+
+    .text-primary   { color: var(--pkv-text-primary); }
+    .text-secondary { color: var(--pkv-text-secondary); }
+    .text-muted     { color: var(--pkv-text-muted); }
+
+    .border-sample {
+      padding: var(--pkv-space-md);
+      border-radius: var(--pkv-radius-md);
+      background: var(--pkv-card);
+      margin-bottom: var(--pkv-space-sm);
+    }
+
+    .border-standard { border: 1px solid var(--pkv-border); }
+    .border-light    { border: 1px solid var(--pkv-border-light); }
+  </style>
+</head>
+<body>
+
+  <h1>PEKAT VISION Design System</h1>
+  <p class="subtitle">Design Tokens Preview</p>
+
+  <!-- Brand Colors -->
+  <section>
+    <h2>Brand Colors</h2>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color swatch-bg"></div>
+        <div class="swatch-name">--pkv-bg</div>
+        <div class="swatch-value">rgb(3, 46, 63)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-accent"></div>
+        <div class="swatch-name">--pkv-accent</div>
+        <div class="swatch-value">rgb(10, 153, 209)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-card"></div>
+        <div class="swatch-name">--pkv-card</div>
+        <div class="swatch-value">rgb(247, 250, 253)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Palette -->
+  <section>
+    <h2>Status Palette</h2>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color swatch-feas"></div>
+        <div class="swatch-name">--pkv-status-feas</div>
+        <div class="swatch-value">#93c47d</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-devel"></div>
+        <div class="swatch-name">--pkv-status-devel</div>
+        <div class="swatch-value">#8faadc</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-sales"></div>
+        <div class="swatch-name">--pkv-status-sales</div>
+        <div class="swatch-value">#CC99FF</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-onsite"></div>
+        <div class="swatch-name">--pkv-status-onsite</div>
+        <div class="swatch-value">#ffd966</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-loaned"></div>
+        <div class="swatch-name">--pkv-status-loaned</div>
+        <div class="swatch-value">#e06666</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section>
+    <h2>Feedback Colors</h2>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color swatch-error"></div>
+        <div class="swatch-name">--pkv-error</div>
+        <div class="swatch-value">#e06666</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-error-hover"></div>
+        <div class="swatch-name">--pkv-error-hover</div>
+        <div class="swatch-value">rgb(200, 80, 80)</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-success"></div>
+        <div class="swatch-name">--pkv-success</div>
+        <div class="swatch-value">#93c47d</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color swatch-success-hover"></div>
+        <div class="swatch-name">--pkv-success-hover</div>
+        <div class="swatch-value">#7aad64</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neutral Scale -->
+  <section>
+    <h2>Neutral Scale</h2>
+    <div class="text-sample text-primary">Primary text — rgba(3, 46, 63, 0.95)</div>
+    <div class="text-sample text-secondary">Secondary text — rgba(3, 46, 63, 0.7)</div>
+    <div class="text-sample text-muted">Muted text — rgba(3, 46, 63, 0.5)</div>
+    <div class="border-sample border-standard">Standard border — rgba(0, 0, 0, 0.12)</div>
+    <div class="border-sample border-light">Light border — rgba(0, 0, 0, 0.08)</div>
+  </section>
+
+  <!-- Typography -->
+  <section>
+    <h2>Typography Scale</h2>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-size-xs (11px)</div>
+      <div class="type-xs">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-size-sm (12px)</div>
+      <div class="type-sm">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-size-base (13px)</div>
+      <div class="type-base">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-size-md (14px)</div>
+      <div class="type-md">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-size-lg (20px)</div>
+      <div class="type-lg">The quick brown fox jumps over the lazy dog.</div>
+    </div>
+
+    <h2 style="margin-top: var(--pkv-space-2xl);">Font Weights</h2>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-weight-normal (400)</div>
+      <div class="weight-normal">Montserrat Regular</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-weight-medium (500)</div>
+      <div class="weight-medium">Montserrat Medium</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-weight-semibold (600)</div>
+      <div class="weight-semibold">Montserrat SemiBold</div>
+    </div>
+    <div class="type-sample">
+      <div class="type-label">--pkv-font-weight-bold (700)</div>
+      <div class="weight-bold">Montserrat Bold</div>
+    </div>
+  </section>
+
+  <!-- Shadows -->
+  <section>
+    <h2>Shadows</h2>
+    <div class="shadow-grid">
+      <div class="shadow-box shadow-sm">shadow-sm</div>
+      <div class="shadow-box shadow-md">shadow-md</div>
+      <div class="shadow-box shadow-lg">shadow-lg</div>
+      <div class="shadow-box shadow-xl">shadow-xl</div>
+    </div>
+  </section>
+
+  <!-- Spacing -->
+  <section>
+    <h2>Spacing Scale</h2>
+    <div class="space-row">
+      <div class="space-label">xs (4px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-xs);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">sm (8px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-sm);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">md (10px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-md);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">lg (12px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-lg);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">xl (14px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-xl);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">2xl (18px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-2xl);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">3xl (24px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-3xl);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">4xl (28px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-4xl);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">5xl (40px)</div>
+      <div class="space-bar" style="width: var(--pkv-space-5xl);"></div>
+    </div>
+  </section>
+
+  <!-- Sizing -->
+  <section>
+    <h2>Sizing</h2>
+    <div class="space-row">
+      <div class="space-label">Control height</div>
+      <div class="space-bar" style="width: 200px; height: var(--pkv-control-height);"></div>
+    </div>
+    <div class="space-row">
+      <div class="space-label">Control height LG</div>
+      <div class="space-bar" style="width: 200px; height: var(--pkv-control-height-lg);"></div>
+    </div>
+    <div class="type-sample" style="margin-top: var(--pkv-space-lg);">
+      <div class="type-label">--pkv-max-content-width: 1900px</div>
+      <div>Maximum layout width for ultra-wide screens.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Border Radius</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--pkv-space-lg); align-items: center;">
+      <div style="width: 80px; height: 80px; background: var(--pkv-accent); border-radius: var(--pkv-radius-sm);"></div>
+      <div style="width: 80px; height: 80px; background: var(--pkv-accent); border-radius: var(--pkv-radius-md);"></div>
+      <div style="width: 80px; height: 80px; background: var(--pkv-accent); border-radius: var(--pkv-radius-lg);"></div>
+      <div style="width: 80px; height: 80px; background: var(--pkv-accent); border-radius: var(--pkv-radius-xl);"></div>
+      <div style="width: 80px; height: 80px; background: var(--pkv-accent); border-radius: var(--pkv-radius-2xl);"></div>
+      <div style="width: 80px; height: 80px; background: var(--pkv-accent); border-radius: var(--pkv-radius-full);"></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--pkv-space-lg); margin-top: var(--pkv-space-sm); font-size: var(--pkv-font-size-xs); color: var(--pkv-text-muted);">
+      <div style="width: 80px; text-align: center;">sm</div>
+      <div style="width: 80px; text-align: center;">md</div>
+      <div style="width: 80px; text-align: center;">lg</div>
+      <div style="width: 80px; text-align: center;">xl</div>
+      <div style="width: 80px; text-align: center;">2xl</div>
+      <div style="width: 80px; text-align: center;">full</div>
+    </div>
+  </section>
+
+</body>
+</html>

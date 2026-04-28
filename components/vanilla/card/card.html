@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Card Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="card.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(3, 46, 63);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #fff;
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .variant-group h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .example-content {
+      color: var(--pkv-text-secondary);
+      font-size: var(--pkv-font-size-base);
+      line-height: var(--pkv-line-height);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Card Component</h1>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.6); margin: 0 0 24px;">
+      Standard card and buffer variant for the PEKAT VISION Design System.
+    </p>
+
+    <div class="variant-group">
+      <h3>Standard Card</h3>
+      <div class="pkv-card">
+        <div class="pkv-card__header">
+          <div>
+            <h2 class="pkv-card__title">Project Configuration</h2>
+            <p class="pkv-card__note">Manage your project settings and parameters.</p>
+          </div>
+          <div class="pkv-card__controls">
+            <button style="padding: 8px 12px; border-radius: 8px; border: none; background: var(--pkv-accent); color: #fff; font-family: inherit; font-weight: 600; cursor: pointer;">Save</button>
+            <button style="padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(3,46,63,0.18); background: rgba(3,46,63,0.12); color: rgba(3,46,63,0.85); font-family: inherit; font-weight: 600; cursor: pointer;">Cancel</button>
+          </div>
+        </div>
+        <div class="example-content">
+          <p>This is the main content area of the card. It can contain forms, tables, or any other component.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Buffer Card</h3>
+      <div class="pkv-card pkv-card--buffer">
+        <div class="pkv-card__header">
+          <div>
+            <h2 class="pkv-card__title">Unsaved Changes</h2>
+            <p class="pkv-card__note">You have unsaved modifications to this item.</p>
+          </div>
+          <div class="pkv-card__controls">
+            <button style="padding: 8px 12px; border-radius: 8px; border: none; background: var(--pkv-accent); color: #fff; font-family: inherit; font-weight: 600; cursor: pointer;">Apply</button>
+            <button style="padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(10,153,209,0.35); background: rgba(10,153,209,0.12); color: rgb(10,153,209); font-family: inherit; font-weight: 600; cursor: pointer;">Discard</button>
+          </div>
+        </div>
+        <div class="example-content">
+          <p>This buffer card is used for temporary or unsaved items that need visual distinction from standard content.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createCard } from './card.js';
+
+    // Example: dynamically add a standard card
+    const container = document.querySelector('.preview-container');
+    const dynamicGroup = document.createElement('div');
+    dynamicGroup.className = 'variant-group';
+    dynamicGroup.innerHTML = '<h3>Dynamically Created</h3>';
+    const dynamicCard = createCard('Dynamic Card', 'This card was created dynamically using the createCard factory function.', '');
+    dynamicGroup.appendChild(dynamicCard);
+    container.appendChild(dynamicGroup);
+  </script>
+</body>
+</html>

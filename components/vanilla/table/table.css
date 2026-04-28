@@ -1,0 +1,69 @@
+@import url('../../../tokens/tokens.css');
+
+/* Wrapper */
+.pkv-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Custom scrollbar styling for webkit */
+.pkv-table-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.pkv-table-wrap::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 3px;
+}
+
+.pkv-table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.pkv-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Table */
+.pkv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 600px;
+}
+
+/* Header */
+.pkv-table thead th {
+  padding: 12px;
+  font-size: var(--pkv-font-size-xs);
+  text-transform: uppercase;
+  color: var(--pkv-text-muted);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+  white-space: nowrap;
+  font-weight: var(--pkv-font-weight-semibold);
+}
+
+/* Cells */
+.pkv-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  vertical-align: middle;
+  font-weight: var(--pkv-font-weight-normal);
+  font-size: var(--pkv-font-size-base);
+  overflow: visible;
+}
+
+/* Striped rows */
+.pkv-table tbody tr:nth-child(even) {
+  background: #f7fafc;
+}
+
+.pkv-table tbody tr:nth-child(odd) {
+  background: #e7f0f9;
+}
+
+/* Hover highlight intentionally disabled to keep striped colors clean */
+/* .pkv-table tbody tr:hover { background: rgba(10, 153, 209, 0.06); } */

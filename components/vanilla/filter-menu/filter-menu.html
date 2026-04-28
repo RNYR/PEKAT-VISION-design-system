@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Filter Menu Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="filter-menu.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(247, 250, 253);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--pkv-text-primary);
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .variant-group h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pkv-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .filter-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .filter-wrapper label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pkv-text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Filter Menu Component</h1>
+    <p style="font-size: 13px; color: var(--pkv-text-muted); margin: 0 0 24px;">
+      A self-contained filter menu with checkbox options for filtering table columns.
+    </p>
+
+    <div class="variant-group">
+      <h3>Default</h3>
+      <div class="filter-row">
+        <div class="filter-wrapper">
+          <label>Columns</label>
+          <div id="filter-default" class="pkv-filter-menu">
+            <button class="pkv-filter-menu__trigger" aria-label="Filter columns" aria-haspopup="true" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+            <div class="pkv-filter-menu__menu" role="menu">
+              <label class="pkv-filter-menu__option">
+                <input type="checkbox" value="id" checked>
+                <span>ID</span>
+              </label>
+              <label class="pkv-filter-menu__option">
+                <input type="checkbox" value="name" checked>
+                <span>Name</span>
+              </label>
+              <label class="pkv-filter-menu__option">
+                <input type="checkbox" value="status" checked>
+                <span>Status</span>
+              </label>
+              <label class="pkv-filter-menu__option">
+                <input type="checkbox" value="location">
+                <span>Location</span>
+              </label>
+              <label class="pkv-filter-menu__option">
+                <input type="checkbox" value="assigned" checked>
+                <span>Assigned To</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PkvFilterMenu } from './filter-menu.js';
+
+    const filterEl = document.getElementById('filter-default');
+    const filterMenu = new PkvFilterMenu(filterEl, {
+      onChange: (checkedValues) => {
+        console.log('Checked values:', Array.from(checkedValues));
+      }
+    });
+
+    // Dynamically created filter menu example
+    const container = document.querySelector('.preview-container');
+    const dynamicGroup = document.createElement('div');
+    dynamicGroup.className = 'variant-group';
+    dynamicGroup.innerHTML = '<h3>Dynamically Created</h3>';
+    const row = document.createElement('div');
+    row.className = 'filter-row';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'filter-wrapper';
+    const label = document.createElement('label');
+    label.textContent = 'Type';
+    const filterMenuEl = document.createElement('div');
+    filterMenuEl.className = 'pkv-filter-menu';
+    filterMenuEl.innerHTML = `
+      <button class="pkv-filter-menu__trigger" aria-label="Filter types" aria-haspopup="true" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+      </button>
+      <div class="pkv-filter-menu__menu" role="menu">
+        <label class="pkv-filter-menu__option">
+          <input type="checkbox" value="classifier" checked>
+          <span>Classifier</span>
+        </label>
+        <label class="pkv-filter-menu__option">
+          <input type="checkbox" value="detector">
+          <span>Detector</span>
+        </label>
+        <label class="pkv-filter-menu__option">
+          <input type="checkbox" value="anomaly" checked>
+          <span>Anomaly</span>
+        </label>
+        <label class="pkv-filter-menu__option">
+          <input type="checkbox" value="ocr">
+          <span>OCR</span>
+        </label>
+      </div>
+    `;
+    wrapper.appendChild(label);
+    wrapper.appendChild(filterMenuEl);
+    row.appendChild(wrapper);
+    dynamicGroup.appendChild(row);
+    container.appendChild(dynamicGroup);
+
+    const dynamicFilterMenu = new PkvFilterMenu(filterMenuEl, {
+      onChange: (checkedValues) => {
+        console.log('Dynamic checked values:', Array.from(checkedValues));
+      }
+    });
+  </script>
+</body>
+</html>

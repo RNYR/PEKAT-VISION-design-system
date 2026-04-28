@@ -1,0 +1,27 @@
+@import url('../tokens/tokens.css');
+
+/* ========================================
+   TYPOGRAPHY UTILITIES
+   ======================================== */
+
+/* Font size */
+.pkv-text-xs { font-size: var(--pkv-font-size-xs); }
+.pkv-text-sm { font-size: var(--pkv-font-size-sm); }
+.pkv-text-base { font-size: var(--pkv-font-size-base); }
+.pkv-text-md { font-size: var(--pkv-font-size-md); }
+.pkv-text-lg { font-size: var(--pkv-font-size-lg); }
+
+/* Font weight */
+.pkv-font-normal { font-weight: var(--pkv-font-weight-normal); }
+.pkv-font-medium { font-weight: var(--pkv-font-weight-medium); }
+.pkv-font-semibold { font-weight: var(--pkv-font-weight-semibold); }
+.pkv-font-bold { font-weight: var(--pkv-font-weight-bold); }
+
+/* Label style */
+.pkv-uppercase-label {
+  text-transform: uppercase;
+  font-weight: var(--pkv-font-weight-bold);
+  color: var(--pkv-text-muted);
+  letter-spacing: 0.05em;
+  font-size: var(--pkv-font-size-xs);
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Dropdown Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dropdown.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(247, 250, 253);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--pkv-text-primary);
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .variant-group h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pkv-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .dropdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .dropdown-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .dropdown-wrapper label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pkv-text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Dropdown Component</h1>
+    <p style="font-size: 13px; color: var(--pkv-text-muted); margin: 0 0 24px;">
+      A self-contained dropdown with items, separator, and manage footer.
+    </p>
+
+    <div class="variant-group">
+      <h3>Default</h3>
+      <div class="dropdown-row">
+        <div class="dropdown-wrapper">
+          <label for="dropdown-default">Status</label>
+          <div id="dropdown-default" class="pkv-dropdown">
+            <div class="pkv-dropdown__trigger">Select status</div>
+            <div class="pkv-dropdown__menu">
+              <div class="pkv-dropdown__item" data-value="feasible">Feasible</div>
+              <div class="pkv-dropdown__item" data-value="development">In Development</div>
+              <div class="pkv-dropdown__item" data-value="sales">Sales</div>
+              <div class="pkv-dropdown__separator"></div>
+              <div class="pkv-dropdown__item" data-value="onsite">On Site</div>
+              <div class="pkv-dropdown__item" data-value="loaned">Loaned</div>
+              <div class="pkv-dropdown__separator"></div>
+              <div class="pkv-dropdown__manage">Manage statuses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Disabled</h3>
+      <div class="dropdown-row">
+        <div class="dropdown-wrapper">
+          <label for="dropdown-disabled">Status</label>
+          <div id="dropdown-disabled" class="pkv-dropdown pkv-dropdown--disabled">
+            <div class="pkv-dropdown__trigger">Select status</div>
+            <div class="pkv-dropdown__menu">
+              <div class="pkv-dropdown__item" data-value="feasible">Feasible</div>
+              <div class="pkv-dropdown__item" data-value="development">In Development</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PkvDropdown } from './dropdown.js';
+
+    // Default dropdown
+    const defaultEl = document.getElementById('dropdown-default');
+    const defaultDropdown = new PkvDropdown(defaultEl, {
+      onSelect: (value, text) => {
+        console.log('Selected:', value, text);
+      },
+      onManage: () => {
+        console.log('Manage clicked');
+      }
+    });
+
+    // Disabled dropdown — programmatically controlled
+    const disabledEl = document.getElementById('dropdown-disabled');
+    const disabledDropdown = new PkvDropdown(disabledEl, {
+      onSelect: (value, text) => {
+        console.log('Selected:', value, text);
+      }
+    });
+
+    // Dynamically created dropdown example
+    const container = document.querySelector('.preview-container');
+    const dynamicGroup = document.createElement('div');
+    dynamicGroup.className = 'variant-group';
+    dynamicGroup.innerHTML = '<h3>Dynamically Created</h3>';
+    const row = document.createElement('div');
+    row.className = 'dropdown-row';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'dropdown-wrapper';
+    const label = document.createElement('label');
+    label.textContent = 'Type';
+    const dropdownEl = document.createElement('div');
+    dropdownEl.className = 'pkv-dropdown';
+    dropdownEl.innerHTML = `
+      <div class="pkv-dropdown__trigger">Select type</div>
+      <div class="pkv-dropdown__menu">
+        <div class="pkv-dropdown__item" data-value="classifier">Classifier</div>
+        <div class="pkv-dropdown__item" data-value="detector">Detector</div>
+        <div class="pkv-dropdown__item" data-value="anomaly">Anomaly</div>
+        <div class="pkv-dropdown__separator"></div>
+        <div class="pkv-dropdown__manage">Manage types</div>
+      </div>
+    `;
+    wrapper.appendChild(label);
+    wrapper.appendChild(dropdownEl);
+    row.appendChild(wrapper);
+    dynamicGroup.appendChild(row);
+    container.appendChild(dynamicGroup);
+
+    const dynamicDropdown = new PkvDropdown(dropdownEl, {
+      onSelect: (value, text) => {
+        console.log('Dynamic selected:', value, text);
+      },
+      onManage: () => {
+        console.log('Dynamic manage clicked');
+      }
+    });
+  </script>
+</body>
+</html>

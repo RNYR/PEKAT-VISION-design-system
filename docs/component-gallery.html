@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Component Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tokens -->
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../components/vanilla/button/button.css" />
+  <link rel="stylesheet" href="../components/vanilla/input/input.css" />
+  <link rel="stylesheet" href="../components/vanilla/dropdown/dropdown.css" />
+  <link rel="stylesheet" href="../components/vanilla/modal/modal.css" />
+  <link rel="stylesheet" href="../components/vanilla/card/card.css" />
+  <link rel="stylesheet" href="../components/vanilla/status-badge/status-badge.css" />
+  <link rel="stylesheet" href="../components/vanilla/table/table.css" />
+  <link rel="stylesheet" href="../components/vanilla/pagination/pagination.css" />
+  <link rel="stylesheet" href="../components/vanilla/note-editor/note-editor.css" />
+  <link rel="stylesheet" href="../components/vanilla/password-field/password-field.css" />
+  <link rel="stylesheet" href="../components/vanilla/filter-menu/filter-menu.css" />
+  <link rel="stylesheet" href="../components/vanilla/toast-alert/toast-alert.css" />
+  <link rel="stylesheet" href="../components/vanilla/empty-state/empty-state.css" />
+  <link rel="stylesheet" href="../components/vanilla/tabs/tabs.css" />
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--pkv-font-family);
+      background: rgb(247, 250, 253);
+      color: var(--pkv-text-primary);
+      line-height: var(--pkv-line-height);
+    }
+    .gallery-header {
+      background: var(--pkv-bg);
+      color: #fff;
+      padding: 32px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--pkv-shadow-md);
+    }
+    .gallery-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .gallery-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+    }
+    .gallery-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .gallery-nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--pkv-radius-md);
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+    .gallery-nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    .section {
+      padding: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: var(--pkv-font-size-lg);
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--pkv-text-primary);
+    }
+    .section-desc {
+      font-size: var(--pkv-font-size-base);
+      color: var(--pkv-text-secondary);
+      margin: 0 0 24px;
+    }
+    .demo-area {
+      background: #fff;
+      border: 1px solid var(--pkv-border-light);
+      border-radius: var(--pkv-radius-xl);
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+    .demo-area--dark {
+      background: var(--pkv-bg);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .demo-row:last-child { margin-bottom: 0; }
+    .demo-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--pkv-text-muted);
+      margin-bottom: 8px;
+      width: 100%;
+    }
+    .demo-area--dark .demo-label {
+      color: rgba(255,255,255,0.55);
+    }
+    .demo-dark-buttons .pkv-button--secondary,
+    .demo-dark-buttons .pkv-button--subtle {
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.9);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .demo-dark-buttons .pkv-button--secondary:hover:not(:disabled),
+    .demo-dark-buttons .pkv-button--subtle:hover:not(:disabled) {
+      background: rgba(255,255,255,0.2);
+    }
+    .code-block {
+      background: #0d1b24;
+      border-radius: var(--pkv-radius-lg);
+      padding: 20px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    .code-block pre {
+      margin: 0;
+      font-family: 'SF Mono', Monaco, Inconsolata, 'Fira Code', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    .code-block code {
+      font-family: inherit;
+    }
+    .token-tag { color: #f472b6; }
+    .token-attr { color: #7dd3fc; }
+    .token-val { color: #bef264; }
+    .token-comment { color: #64748b; }
+    .token-keyword { color: #c4b5fd; }
+    .input-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .input-wrapper label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pkv-text-secondary);
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .status-label {
+      width: 110px;
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+    }
+    .table-mockup {
+      background: #fff;
+      border-radius: var(--pkv-radius-lg);
+      box-shadow: var(--pkv-shadow-sm);
+      overflow: hidden;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .note-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: #fff;
+      border-radius: var(--pkv-radius-xl);
+      border: 1px solid var(--pkv-border-light);
+      margin-bottom: 16px;
+    }
+    .note-demo-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pkv-text-secondary);
+    }
+    .toast-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+    }
+    .toast-btn--success { background: var(--pkv-success); }
+    .toast-btn--error   { background: var(--pkv-error); }
+    .toast-btn--info    { background: var(--pkv-accent); }
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--pkv-border-light);
+      margin: 32px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="gallery-header">
+    <h1>PEKAT VISION Component Gallery</h1>
+    <p>Every component, every variant — ready to copy and paste.</p>
+    <nav class="gallery-nav">
+      <a href="#buttons">Buttons</a>
+      <a href="#inputs">Inputs</a>
+      <a href="#dropdown">Dropdown</a>
+      <a href="#modal">Modal</a>
+      <a href="#cards">Cards</a>
+      <a href="#badges">Status Badges</a>
+      <a href="#table">Table</a>
+      <a href="#pagination">Pagination</a>
+      <a href="#note-editor">Note Editor</a>
+      <a href="#password">Password</a>
+      <a href="#filter">Filter Menu</a>
+      <a href="#toast">Toast / Alert</a>
+      <a href="#empty-state">Empty State</a>
+      <a href="#tabs">Tabs</a>
+    </nav>
+  </header>
+
+  <!-- BUTTONS -->
+  <section class="section" id="buttons">
+    <h2 class="section-title">Buttons</h2>
+    <p class="section-desc">Four variants for every interaction context.</p>
+
+    <div class="demo-area demo-area--dark">
+      <div class="demo-label">Primary</div>
+      <div class="demo-row demo-dark-buttons">
+        <button class="pkv-button pkv-button--primary" id="btn-primary">Primary</button>
+        <button class="pkv-button pkv-button--primary" disabled>Primary Disabled</button>
+      </div>
+      <div class="demo-label">Danger</div>
+      <div class="demo-row demo-dark-buttons">
+        <button class="pkv-button pkv-button--danger" id="btn-danger">Danger</button>
+        <button class="pkv-button pkv-button--danger" disabled>Danger Disabled</button>
+      </div>
+      <div class="demo-label">Secondary</div>
+      <div class="demo-row demo-dark-buttons">
+        <button class="pkv-button pkv-button--secondary" id="btn-secondary">Secondary</button>
+        <button class="pkv-button pkv-button--secondary" disabled>Secondary Disabled</button>
+      </div>
+      <div class="demo-label">Subtle</div>
+      <div class="demo-row demo-dark-buttons">
+        <button class="pkv-button pkv-button--subtle" id="btn-subtle">Subtle</button>
+        <button class="pkv-button pkv-button--subtle" disabled>Subtle Disabled</button>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-comment">&lt;!-- Primary --&gt;</span>
+<span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--primary"</span><span class="token-tag">&gt;</span>Primary<span class="token-tag">&lt;/button&gt;</span>
+
+<span class="token-comment">&lt;!-- Danger --&gt;</span>
+<span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--danger"</span><span class="token-tag">&gt;</span>Danger<span class="token-tag">&lt;/button&gt;</span>
+
+<span class="token-comment">&lt;!-- Secondary --&gt;</span>
+<span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--secondary"</span><span class="token-tag">&gt;</span>Secondary<span class="token-tag">&lt;/button&gt;</span>
+
+<span class="token-comment">&lt;!-- Subtle --&gt;</span>
+<span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--subtle"</span><span class="token-tag">&gt;</span>Subtle<span class="token-tag">&lt;/button&gt;</span>
+
+<span class="token-comment">&lt;!-- Disabled --&gt;</span>
+<span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--primary"</span> <span class="token-attr">disabled</span><span class="token-tag">&gt;</span>Disabled<span class="token-tag">&lt;/button&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- INPUTS -->
+  <section class="section" id="inputs">
+    <h2 class="section-title">Inputs</h2>
+    <p class="section-desc">Text, search, number, and date inputs in normal and large sizes.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Text</div>
+      <div class="demo-row">
+        <div class="input-wrapper">
+          <label>Normal</label>
+          <input type="text" class="pkv-input" placeholder="Enter text...">
+        </div>
+        <div class="input-wrapper">
+          <label>Large</label>
+          <input type="text" class="pkv-input pkv-input--lg" placeholder="Enter text...">
+        </div>
+      </div>
+      <div class="demo-label">Search</div>
+      <div class="demo-row">
+        <div class="input-wrapper">
+          <label>Normal</label>
+          <input type="search" class="pkv-input" placeholder="Search...">
+        </div>
+        <div class="input-wrapper">
+          <label>Large</label>
+          <input type="search" class="pkv-input pkv-input--lg" placeholder="Search...">
+        </div>
+      </div>
+      <div class="demo-label">Number</div>
+      <div class="demo-row">
+        <div class="input-wrapper">
+          <label>Normal</label>
+          <input type="number" class="pkv-input" placeholder="0">
+        </div>
+        <div class="input-wrapper">
+          <label>Large</label>
+          <input type="number" class="pkv-input pkv-input--lg" placeholder="0">
+        </div>
+      </div>
+      <div class="demo-label">Date</div>
+      <div class="demo-row">
+        <div class="input-wrapper">
+          <label>Normal</label>
+          <input type="date" class="pkv-input">
+        </div>
+        <div class="input-wrapper">
+          <label>Large</label>
+          <input type="date" class="pkv-input pkv-input--lg">
+        </div>
+      </div>
+      <div class="demo-label">Disabled</div>
+      <div class="demo-row">
+        <div class="input-wrapper">
+          <label>Normal</label>
+          <input type="text" class="pkv-input" placeholder="Disabled..." disabled>
+        </div>
+        <div class="input-wrapper">
+          <label>Large</label>
+          <input type="text" class="pkv-input pkv-input--lg" placeholder="Disabled..." disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-comment">&lt;!-- Text input --&gt;</span>
+<span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"text"</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-input"</span> <span class="token-attr">placeholder</span>=<span class="token-val">"Enter text..."</span><span class="token-tag">&gt;</span>
+
+<span class="token-comment">&lt;!-- Large variant --&gt;</span>
+<span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"text"</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-input pkv-input--lg"</span> <span class="token-attr">placeholder</span>=<span class="token-val">"Enter text..."</span><span class="token-tag">&gt;</span>
+
+<span class="token-comment">&lt;!-- Disabled --&gt;</span>
+<span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"text"</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-input"</span> <span class="token-attr">disabled</span><span class="token-tag">&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- DROPDOWN -->
+  <section class="section" id="dropdown">
+    <h2 class="section-title">Dropdown</h2>
+    <p class="section-desc">Self-contained dropdown with items, separators, and manage footer.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Default</div>
+      <div class="demo-row" style="align-items:flex-start;">
+        <div class="input-wrapper" style="max-width:280px;">
+          <label>Status</label>
+          <div id="dropdown-demo" class="pkv-dropdown">
+            <div class="pkv-dropdown__trigger">Select status</div>
+            <div class="pkv-dropdown__menu">
+              <div class="pkv-dropdown__item" data-value="feasible">Feasible</div>
+              <div class="pkv-dropdown__item" data-value="development">In Development</div>
+              <div class="pkv-dropdown__item" data-value="sales">Sales</div>
+              <div class="pkv-dropdown__separator"></div>
+              <div class="pkv-dropdown__item" data-value="onsite">On Site</div>
+              <div class="pkv-dropdown__item" data-value="loaned">Loaned</div>
+              <div class="pkv-dropdown__separator"></div>
+              <div class="pkv-dropdown__manage">Manage statuses</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--pkv-text-secondary);">Selected: <span id="dropdown-selected" style="font-weight:600;color:var(--pkv-text-primary);">None</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-dropdown"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-dropdown__trigger"</span><span class="token-tag">&gt;</span>Select status<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-dropdown__menu"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-dropdown__item"</span> <span class="token-attr">data-value</span>=<span class="token-val">"feasible"</span><span class="token-tag">&gt;</span>Feasible<span class="token-tag">&lt;/div&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-dropdown__separator"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-dropdown__manage"</span><span class="token-tag">&gt;</span>Manage statuses<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;/div&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- MODAL -->
+  <section class="section" id="modal">
+    <h2 class="section-title">Modal</h2>
+    <p class="section-desc">Dialog for confirmations, forms, and settings.</p>
+
+    <div class="demo-area demo-area--dark">
+      <div class="demo-label">Basic Modal</div>
+      <div class="demo-row demo-dark-buttons">
+        <button class="pkv-button pkv-button--primary" id="open-modal-btn">Open Modal</button>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-comment">&lt;!-- Trigger --&gt;</span>
+<span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--primary"</span> <span class="token-attr">id</span>=<span class="token-val">"open-modal-btn"</span><span class="token-tag">&gt;</span>Open Modal<span class="token-tag">&lt;/button&gt;</span>
+
+<span class="token-comment">&lt;!-- Modal markup --&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-modal"</span> <span class="token-attr">id</span>=<span class="token-val">"demo-modal"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-modal__box"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;h2</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-modal__title"</span><span class="token-tag">&gt;</span>Confirm Action<span class="token-tag">&lt;/h2&gt;</span>
+    <span class="token-tag">&lt;p</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-modal__text"</span><span class="token-tag">&gt;</span>Are you sure?<span class="token-tag">&lt;/p&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-modal__actions"</span><span class="token-tag">&gt;</span>
+      <span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--secondary"</span> <span class="token-attr">data-modal-close</span><span class="token-tag">&gt;</span>Cancel<span class="token-tag">&lt;/button&gt;</span>
+      <span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--primary"</span> <span class="token-attr">data-modal-close</span><span class="token-tag">&gt;</span>Confirm<span class="token-tag">&lt;/button&gt;</span>
+    <span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;/div&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <!-- Hidden modal element -->
+  <div class="pkv-modal" id="demo-modal">
+    <div class="pkv-modal__box">
+      <h2 class="pkv-modal__title">Confirm Action</h2>
+      <p class="pkv-modal__text">Are you sure you want to proceed with this operation? This action cannot be undone.</p>
+      <div class="pkv-modal__actions">
+        <button class="pkv-button pkv-button--secondary" data-modal-close>Cancel</button>
+        <button class="pkv-button pkv-button--primary" data-modal-close>Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- CARDS -->
+  <section class="section" id="cards">
+    <h2 class="section-title">Cards</h2>
+    <p class="section-desc">Standard card and buffer variant for content and unsaved states.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Standard Card</div>
+      <div class="pkv-card" style="margin:0 0 20px;">
+        <div class="pkv-card__header">
+          <div>
+            <h2 class="pkv-card__title">Project Configuration</h2>
+            <p class="pkv-card__note">Manage your project settings and parameters.</p>
+          </div>
+          <div class="pkv-card__controls">
+            <button class="pkv-button pkv-button--primary">Save</button>
+            <button class="pkv-button pkv-button--secondary">Cancel</button>
+          </div>
+        </div>
+        <p style="color:var(--pkv-text-secondary);font-size:var(--pkv-font-size-base);margin:0;">This is the main content area of the card. It can contain forms, tables, or any other component.</p>
+      </div>
+
+      <div class="demo-label">Buffer Card</div>
+      <div class="pkv-card pkv-card--buffer" style="margin:0;">
+        <div class="pkv-card__header">
+          <div>
+            <h2 class="pkv-card__title">Unsaved Changes</h2>
+            <p class="pkv-card__note">You have unsaved modifications to this item.</p>
+          </div>
+          <div class="pkv-card__controls">
+            <button class="pkv-button pkv-button--primary">Apply</button>
+            <button class="pkv-button pkv-button--secondary">Discard</button>
+          </div>
+        </div>
+        <p style="font-size:var(--pkv-font-size-base);margin:0;">This buffer card is used for temporary or unsaved items that need visual distinction.</p>
+      </div>
+    </div>
+
+    <div class="demo-area demo-area--dark">
+      <div class="demo-label">Standard Card (Dark)</div>
+      <div class="pkv-card" style="margin:0 0 20px;">
+        <div class="pkv-card__header">
+          <div>
+            <h2 class="pkv-card__title">Project Configuration</h2>
+            <p class="pkv-card__note">Manage your project settings and parameters.</p>
+          </div>
+          <div class="pkv-card__controls">
+            <button class="pkv-button pkv-button--primary">Save</button>
+            <button class="pkv-button pkv-button--secondary">Cancel</button>
+          </div>
+        </div>
+        <p style="color:var(--pkv-text-secondary);font-size:var(--pkv-font-size-base);margin:0;">This is the main content area of the card. It can contain forms, tables, or any other component.</p>
+      </div>
+
+      <div class="demo-label">Buffer Card (Dark)</div>
+      <div class="pkv-card pkv-card--buffer-dark" style="margin:0;">
+        <div class="pkv-card__header">
+          <div>
+            <h2 class="pkv-card__title">Unsaved Changes</h2>
+            <p class="pkv-card__note">You have unsaved modifications to this item.</p>
+          </div>
+          <div class="pkv-card__controls">
+            <button class="pkv-button pkv-button--primary">Apply</button>
+            <button class="pkv-button pkv-button--secondary">Discard</button>
+          </div>
+        </div>
+        <p style="color:var(--pkv-text-secondary);font-size:var(--pkv-font-size-base);margin:0;">This buffer card is used for temporary or unsaved items that need visual distinction.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-comment">&lt;!-- Standard Card --&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-card"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-card__header"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;div&gt;</span>
+      <span class="token-tag">&lt;h2</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-card__title"</span><span class="token-tag">&gt;</span>Title<span class="token-tag">&lt;/h2&gt;</span>
+      <span class="token-tag">&lt;p</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-card__note"</span><span class="token-tag">&gt;</span>Description<span class="token-tag">&lt;/p&gt;</span>
+    <span class="token-tag">&lt;/div&gt;</span>
+    <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-card__controls"</span><span class="token-tag">&gt;</span>...<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;/div&gt;</span>
+  Content...
+<span class="token-tag">&lt;/div&gt;</span>
+
+<span class="token-comment">&lt;!-- Buffer Card --&gt;</span>
+<span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-card pkv-card--buffer"</span><span class="token-tag">&gt;</span>...<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- STATUS BADGES -->
+  <section class="section" id="badges">
+    <h2 class="section-title">Status Badges</h2>
+    <p class="section-desc">Semantic status indicators for the Equipment Log and beyond.</p>
+
+    <div class="demo-area">
+      <div class="status-row"><span class="status-label">Feasibility</span><span class="pkv-status-badge pkv-status-badge--feas">Feasibility</span></div>
+      <div class="status-row"><span class="status-label">Development</span><span class="pkv-status-badge pkv-status-badge--devel">Development</span></div>
+      <div class="status-row"><span class="status-label">Sales</span><span class="pkv-status-badge pkv-status-badge--sales">Sales</span></div>
+      <div class="status-row"><span class="status-label">On Site</span><span class="pkv-status-badge pkv-status-badge--onsite">On Site</span></div>
+      <div class="status-row"><span class="status-label">Loaned</span><span class="pkv-status-badge pkv-status-badge--loaned">Loaned</span></div>
+      <div class="status-row"><span class="status-label">Custom</span><span class="pkv-status-badge pkv-status-badge--custom">Custom</span></div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;span</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-status-badge pkv-status-badge--feas"</span><span class="token-tag">&gt;</span>Feasibility<span class="token-tag">&lt;/span&gt;</span>
+<span class="token-tag">&lt;span</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-status-badge pkv-status-badge--devel"</span><span class="token-tag">&gt;</span>Development<span class="token-tag">&lt;/span&gt;</span>
+<span class="token-tag">&lt;span</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-status-badge pkv-status-badge--sales"</span><span class="token-tag">&gt;</span>Sales<span class="token-tag">&lt;/span&gt;</span>
+<span class="token-tag">&lt;span</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-status-badge pkv-status-badge--onsite"</span><span class="token-tag">&gt;</span>On Site<span class="token-tag">&lt;/span&gt;</span>
+<span class="token-tag">&lt;span</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-status-badge pkv-status-badge--loaned"</span><span class="token-tag">&gt;</span>Loaned<span class="token-tag">&lt;/span&gt;</span>
+<span class="token-tag">&lt;span</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-status-badge pkv-status-badge--custom"</span><span class="token-tag">&gt;</span>Custom<span class="token-tag">&lt;/span&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- TABLE -->
+  <section class="section" id="table">
+    <h2 class="section-title">Table</h2>
+    <p class="section-desc">Structured data display with clean headers and rows.</p>
+
+    <div class="demo-area">
+      <div class="pkv-table-wrap">
+        <table class="pkv-table">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Type</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EQ-001</td><td>Laser Scanner Pro</td><td>Scanner</td><td>Feasibility</td></tr>
+            <tr><td>EQ-002</td><td>Camera Module X1</td><td>Camera</td><td>Development</td></tr>
+            <tr><td>EQ-003</td><td>Sensor Array 4K</td><td>Sensor</td><td>Sales</td></tr>
+            <tr><td>EQ-004</td><td>Lighting Rig LED</td><td>Lighting</td><td>On-site</td></tr>
+            <tr><td>EQ-005</td><td>Controller Box v2</td><td>Controller</td><td>Loaned</td></tr>
+            <tr><td>EQ-006</td><td>Lens Kit 50mm</td><td>Lens</td><td>Feasibility</td></tr>
+            <tr><td>EQ-007</td><td>Tripod Heavy Duty</td><td>Support</td><td>Development</td></tr>
+            <tr><td>EQ-008</td><td>Power Supply Unit</td><td>Power</td><td>Sales</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-table-wrap"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;table</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-table"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;thead&gt;</span>
+      <span class="token-tag">&lt;tr&gt;</span><span class="token-tag">&lt;th&gt;</span>ID<span class="token-tag">&lt;/th&gt;</span><span class="token-tag">&lt;th&gt;</span>Name<span class="token-tag">&lt;/th&gt;</span><span class="token-tag">&lt;th&gt;</span>Status<span class="token-tag">&lt;/th&gt;</span><span class="token-tag">&lt;/tr&gt;</span>
+    <span class="token-tag">&lt;/thead&gt;</span>
+    <span class="token-tag">&lt;tbody&gt;</span>
+      <span class="token-tag">&lt;tr&gt;</span><span class="token-tag">&lt;td&gt;</span>EQ-001<span class="token-tag">&lt;/td&gt;</span><span class="token-tag">&lt;td&gt;</span>Laser Scanner<span class="token-tag">&lt;/td&gt;</span><span class="token-tag">&lt;td&gt;</span>Feasibility<span class="token-tag">&lt;/td&gt;</span><span class="token-tag">&lt;/tr&gt;</span>
+    <span class="token-tag">&lt;/tbody&gt;</span>
+  <span class="token-tag">&lt;/table&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- PAGINATION -->
+  <section class="section" id="pagination">
+    <h2 class="section-title">Pagination</h2>
+    <p class="section-desc">Page navigation with size selector, info text, and smart ellipsis.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Default (many pages)</div>
+      <div id="pagination-demo" style="margin-bottom: 24px; min-width: 600px;"></div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">id</span>=<span class="token-val">"pagination"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+
+<span class="token-tag">&lt;script</span> <span class="token-attr">type</span>=<span class="token-val">"module"</span><span class="token-tag">&gt;</span>
+  <span class="token-keyword">import</span> { PkvPagination } <span class="token-keyword">from</span> <span class="token-val">'./pagination.js'</span>;
+  <span class="token-keyword">new</span> PkvPagination(document.getElementById(<span class="token-val">'pagination'</span>), {
+    currentPage: <span class="token-val">1</span>,
+    pageSize: <span class="token-val">10</span>,
+    totalItems: <span class="token-val">120</span>,
+    pageSizeOptions: [<span class="token-val">10</span>, <span class="token-val">25</span>, <span class="token-val">50</span>],
+    onPageChange: (page) => console.log(page),
+    onPageSizeChange: (size) => console.log(size)
+  });
+<span class="token-tag">&lt;/script&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- NOTE EDITOR -->
+  <section class="section" id="note-editor">
+    <h2 class="section-title">Note Editor</h2>
+    <p class="section-desc">Inline note editor with readonly display and empty-state creation.</p>
+
+    <div class="demo-area">
+      <div class="note-demo">
+        <div class="note-demo-label">Existing Note (hover for actions)</div>
+        <div id="note-editor-with-note"></div>
+      </div>
+      <div class="note-demo">
+        <div class="note-demo-label">Empty State (click to add)</div>
+        <div id="note-editor-empty"></div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">id</span>=<span class="token-val">"note-editor"</span><span class="token-tag">&gt;&lt;/div&gt;</span>
+
+<span class="token-tag">&lt;script</span> <span class="token-attr">type</span>=<span class="token-val">"module"</span><span class="token-tag">&gt;</span>
+  <span class="token-keyword">import</span> { PkvNoteEditor } <span class="token-keyword">from</span> <span class="token-val">'./note-editor.js'</span>;
+  <span class="token-keyword">new</span> PkvNoteEditor(document.getElementById(<span class="token-val">'note-editor'</span>), {
+    value: <span class="token-val">'Existing note text...'</span>,
+    placeholder: <span class="token-val">'Add a note...'</span>,
+    onSave: (value) => console.log(<span class="token-val">'Saved:'</span>, value),
+    onDelete: () => console.log(<span class="token-val">'Deleted'</span>)
+  });
+<span class="token-tag">&lt;/script&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- PASSWORD FIELD -->
+  <section class="section" id="password">
+    <h2 class="section-title">Password Field</h2>
+    <p class="section-desc">Password input with visibility toggle.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Default</div>
+      <div class="demo-row" style="max-width:400px;">
+        <div class="input-wrapper">
+          <label>Password</label>
+          <div class="pkv-password-field" id="password-demo-1">
+            <input type="password" class="pkv-password-field__input" value="secret123">
+            <button type="button" class="pkv-password-field__toggle" aria-label="Show password">&#128065;</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-label">With Placeholder</div>
+      <div class="demo-row" style="max-width:400px;">
+        <div class="input-wrapper">
+          <label>Password</label>
+          <div class="pkv-password-field" id="password-demo-2">
+            <input type="password" class="pkv-password-field__input" placeholder="Enter your password...">
+            <button type="button" class="pkv-password-field__toggle" aria-label="Show password">&#128065;</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-label">Disabled</div>
+      <div class="demo-row" style="max-width:400px;">
+        <div class="input-wrapper">
+          <label>Password</label>
+          <div class="pkv-password-field" id="password-demo-3">
+            <input type="password" class="pkv-password-field__input" value="secret123" disabled>
+            <button type="button" class="pkv-password-field__toggle" aria-label="Show password" disabled>&#128065;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-password-field"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"password"</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-password-field__input"</span> <span class="token-attr">value</span>=<span class="token-val">"secret123"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;button</span> <span class="token-attr">type</span>=<span class="token-val">"button"</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-password-field__toggle"</span> <span class="token-attr">aria-label</span>=<span class="token-val">"Show password"</span><span class="token-tag">&gt;</span>&#128065;<span class="token-tag">&lt;/button&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- FILTER MENU -->
+  <section class="section" id="filter">
+    <h2 class="section-title">Filter Menu</h2>
+    <p class="section-desc">Checkbox-based column filter with toggle trigger.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Default</div>
+      <div class="demo-row" style="align-items:flex-start;">
+        <div class="input-wrapper" style="max-width:280px;">
+          <label>Columns</label>
+          <div id="filter-menu-demo" class="pkv-filter-menu">
+            <button class="pkv-filter-menu__trigger" aria-label="Filter columns" aria-haspopup="true" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+            <div class="pkv-filter-menu__menu" role="menu">
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="id" checked><span>ID</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="name" checked><span>Name</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="status" checked><span>Status</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="location"><span>Location</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="assigned" checked><span>Assigned To</span></label>
+            </div>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--pkv-text-secondary);">Selected filters: <span id="filter-selected" style="font-weight:600;color:var(--pkv-text-primary);">ID, Name, Status, Assigned To</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-filter-menu"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-filter-menu__trigger"</span> <span class="token-attr">aria-label</span>=<span class="token-val">"Filter columns"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;svg&gt;</span>...<span class="token-tag">&lt;/svg&gt;</span>
+  <span class="token-tag">&lt;/button&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-filter-menu__menu"</span> <span class="token-attr">role</span>=<span class="token-val">"menu"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;label</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-filter-menu__option"</span><span class="token-tag">&gt;</span>
+      <span class="token-tag">&lt;input</span> <span class="token-attr">type</span>=<span class="token-val">"checkbox"</span> <span class="token-attr">value</span>=<span class="token-val">"id"</span> <span class="token-attr">checked</span><span class="token-tag">&gt;</span>
+      <span class="token-tag">&lt;span&gt;</span>ID<span class="token-tag">&lt;/span&gt;</span>
+    <span class="token-tag">&lt;/label&gt;</span>
+    ...
+  <span class="token-tag">&lt;/div&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- TOAST / ALERT -->
+  <section class="section" id="toast">
+    <h2 class="section-title">Toast / Alert</h2>
+    <p class="section-desc">Auto-dismissing notifications for success, error, and info states.</p>
+
+    <div class="demo-area">
+      <div class="demo-label">Trigger Toasts</div>
+      <div class="demo-row">
+        <button class="toast-btn toast-btn--success" id="btn-success">Show Success Toast</button>
+        <button class="toast-btn toast-btn--error" id="btn-error">Show Error Toast</button>
+        <button class="toast-btn toast-btn--info" id="btn-info">Show Info Toast</button>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;script</span> <span class="token-attr">type</span>=<span class="token-val">"module"</span><span class="token-tag">&gt;</span>
+  <span class="token-keyword">import</span> { PkvToast } <span class="token-keyword">from</span> <span class="token-val">'./toast-alert.js'</span>;
+
+  PkvToast.success(<span class="token-val">'Operation completed successfully!'</span>);
+  PkvToast.error(<span class="token-val">'Something went wrong.'</span>);
+  PkvToast.info(<span class="token-val">'Here is some useful information.'</span>);
+<span class="token-tag">&lt;/script&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- EMPTY STATE -->
+  <section class="section" id="empty-state">
+    <h2 class="section-title">Empty State</h2>
+    <p class="section-desc">Friendly placeholder when there is no data to display.</p>
+
+    <div class="demo-area">
+      <div class="table-mockup" style="min-height:280px;">
+        <div class="pkv-empty-state">
+          <div class="pkv-empty-state__icon">&#128230;</div>
+          <div class="pkv-empty-state__title">No data available</div>
+          <div class="pkv-empty-state__desc">
+            There are no records to display at the moment. Add your first item to get started.
+          </div>
+          <div class="pkv-empty-state__action">
+            <button class="pkv-button pkv-button--primary">Add Item</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-empty-state"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-empty-state__icon"</span><span class="token-tag">&gt;</span>&#128230;<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-empty-state__title"</span><span class="token-tag">&gt;</span>No data available<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-empty-state__desc"</span><span class="token-tag">&gt;</span>
+    There are no records to display...
+  <span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-empty-state__action"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-button pkv-button--primary"</span><span class="token-tag">&gt;</span>Add Item<span class="token-tag">&lt;/button&gt;</span>
+  <span class="token-tag">&lt;/div&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <hr class="section-divider" style="max-width:1100px;margin:0 auto;">
+
+  <!-- TABS -->
+  <section class="section" id="tabs">
+    <h2 class="section-title">Tabs</h2>
+    <p class="section-desc">Self-contained tabs for dashboards and admin panels.</p>
+
+    <div class="demo-area">
+      <div class="pkv-tabs" id="demo-tabs">
+        <div class="pkv-tabs__list" role="tablist">
+          <button class="pkv-tabs__tab pkv-tabs__tab--active" role="tab" aria-selected="true" aria-controls="panel-1">Dashboard</button>
+          <button class="pkv-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-2">Settings</button>
+          <button class="pkv-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-3">Activity</button>
+        </div>
+        <div class="pkv-tabs__panel pkv-tabs__panel--active" id="panel-1" role="tabpanel">
+          <h2 style="font-size:18px;font-weight:600;margin:0 0 12px;">Dashboard</h2>
+          <p style="margin:0;color:var(--pkv-text-secondary);line-height:1.5;">Welcome to your dashboard. Here you can see an overview of your projects, recent activity, and key metrics at a glance.</p>
+        </div>
+        <div class="pkv-tabs__panel" id="panel-2" role="tabpanel">
+          <h2 style="font-size:18px;font-weight:600;margin:0 0 12px;">Settings</h2>
+          <p style="margin:0;color:var(--pkv-text-secondary);line-height:1.5;">Configure your preferences, manage integrations, and customize your workspace to fit your workflow.</p>
+        </div>
+        <div class="pkv-tabs__panel" id="panel-3" role="tabpanel">
+          <h2 style="font-size:18px;font-weight:600;margin:0 0 12px;">Activity</h2>
+          <p style="margin:0;color:var(--pkv-text-secondary);line-height:1.5;">Review your recent actions, system events, and audit logs. Keep track of changes across your team.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<pre><code><span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-tabs"</span> <span class="token-attr">id</span>=<span class="token-val">"tabs"</span><span class="token-tag">&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-tabs__list"</span> <span class="token-attr">role</span>=<span class="token-val">"tablist"</span><span class="token-tag">&gt;</span>
+    <span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-tabs__tab pkv-tabs__tab--active"</span> <span class="token-attr">role</span>=<span class="token-val">"tab"</span> <span class="token-attr">aria-selected</span>=<span class="token-val">"true"</span> <span class="token-attr">aria-controls</span>=<span class="token-val">"panel-1"</span><span class="token-tag">&gt;</span>Dashboard<span class="token-tag">&lt;/button&gt;</span>
+    <span class="token-tag">&lt;button</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-tabs__tab"</span> <span class="token-attr">role</span>=<span class="token-val">"tab"</span> <span class="token-attr">aria-selected</span>=<span class="token-val">"false"</span> <span class="token-attr">aria-controls</span>=<span class="token-val">"panel-2"</span><span class="token-tag">&gt;</span>Settings<span class="token-tag">&lt;/button&gt;</span>
+  <span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-tabs__panel pkv-tabs__panel--active"</span> <span class="token-attr">id</span>=<span class="token-val">"panel-1"</span> <span class="token-attr">role</span>=<span class="token-val">"tabpanel"</span><span class="token-tag">&gt;</span>...<span class="token-tag">&lt;/div&gt;</span>
+  <span class="token-tag">&lt;div</span> <span class="token-attr">class</span>=<span class="token-val">"pkv-tabs__panel"</span> <span class="token-attr">id</span>=<span class="token-val">"panel-2"</span> <span class="token-attr">role</span>=<span class="token-val">"tabpanel"</span><span class="token-tag">&gt;</span>...<span class="token-tag">&lt;/div&gt;</span>
+<span class="token-tag">&lt;/div&gt;</span>
+
+<span class="token-tag">&lt;script</span> <span class="token-attr">type</span>=<span class="token-val">"module"</span><span class="token-tag">&gt;</span>
+  <span class="token-keyword">import</span> { PkvTabs } <span class="token-keyword">from</span> <span class="token-val">'./tabs.js'</span>;
+  <span class="token-keyword">const</span> tabs = <span class="token-keyword">new</span> PkvTabs(document.getElementById(<span class="token-val">'tabs'</span>));
+<span class="token-tag">&lt;/script&gt;</span></code></pre>
+    </div>
+  </section>
+
+  <footer style="text-align:center;padding:40px;font-size:12px;color:var(--pkv-text-muted);">
+    <div>PEKAT VISION Design System &mdash; Component Gallery</div>
+    <div style="margin-top:6px;">Created by David Žitník</div>
+  </footer>
+
+  <!-- Component Scripts -->
+  <script>
+    // ============================================================
+    // Inlined component classes (non-module, works over file://)
+    // ============================================================
+
+    class PkvDropdown {
+      constructor(element, options = {}) {
+        this.element = element;
+        this.options = options;
+        this.isOpen = false;
+        this.isDisabled = this.element.classList.contains('pkv-dropdown--disabled');
+
+        this.trigger = this.element.querySelector('.pkv-dropdown__trigger');
+        this.menu = this.element.querySelector('.pkv-dropdown__menu');
+
+        this._onTriggerClick = this._onTriggerClick.bind(this);
+        this._onItemClick = this._onItemClick.bind(this);
+        this._onManageClick = this._onManageClick.bind(this);
+        this._onDocumentClick = this._onDocumentClick.bind(this);
+
+        this.trigger.addEventListener('click', this._onTriggerClick);
+        this.menu.addEventListener('click', this._onItemClick);
+
+        const manageEl = this.menu.querySelector('.pkv-dropdown__manage');
+        if (manageEl) {
+          manageEl.addEventListener('click', this._onManageClick);
+        }
+      }
+
+      _onTriggerClick(event) {
+        event.stopPropagation();
+        if (this.isDisabled) return;
+        this.toggle();
+      }
+
+      _onItemClick(event) {
+        const item = event.target.closest('.pkv-dropdown__item');
+        if (!item) return;
+
+        const value = item.dataset.value;
+        const text = item.textContent;
+        this.setValue(text);
+        this.close();
+
+        if (typeof this.options.onSelect === 'function') {
+          this.options.onSelect(value, text);
+        }
+      }
+
+      _onManageClick(event) {
+        event.stopPropagation();
+        this.close();
+
+        if (typeof this.options.onManage === 'function') {
+          this.options.onManage();
+        }
+      }
+
+      _onDocumentClick(event) {
+        if (!this.element.contains(event.target)) {
+          this.close();
+        }
+      }
+
+      toggle() {
+        if (this.isOpen) {
+          this.close();
+        } else {
+          this.open();
+        }
+      }
+
+      open() {
+        if (this.isDisabled || this.isOpen) return;
+        this.isOpen = true;
+        this.element.classList.add('pkv-dropdown--open');
+        document.addEventListener('click', this._onDocumentClick);
+      }
+
+      close() {
+        if (!this.isOpen) return;
+        this.isOpen = false;
+        this.element.classList.remove('pkv-dropdown--open');
+        document.removeEventListener('click', this._onDocumentClick);
+      }
+
+      setValue(text) {
+        this.trigger.textContent = text;
+      }
+
+      disable() {
+        this.isDisabled = true;
+        this.element.classList.add('pkv-dropdown--disabled');
+        this.close();
+      }
+
+      enable() {
+        this.isDisabled = false;
+        this.element.classList.remove('pkv-dropdown--disabled');
+      }
+    }
+
+    class PkvModal {
+      constructor(element) {
+        if (typeof element === 'string') {
+          this.element = document.getElementById(element);
+        } else if (element instanceof HTMLElement) {
+          this.element = element;
+        } else {
+          throw new TypeError('PkvModal constructor expects a string ID or a DOM element.');
+        }
+
+        if (!this.element) {
+          throw new Error(`PkvModal: element "${element}" not found.`);
+        }
+
+        this._isOpen = false;
+        this._previousBodyOverflow = '';
+        this._previousBodyPaddingRight = '';
+
+        this._onOverlayClick = this._onOverlayClick.bind(this);
+        this._onKeyDown = this._onKeyDown.bind(this);
+
+        this.element.addEventListener('click', this._onOverlayClick);
+      }
+
+      _onOverlayClick(event) {
+        if (event.target === this.element) {
+          this.close();
+        }
+      }
+
+      _onKeyDown(event) {
+        if (event.key === 'Escape') {
+          this.close();
+        }
+      }
+
+      _lockBodyScroll() {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        this._previousBodyOverflow = document.body.style.overflow;
+        this._previousBodyPaddingRight = document.body.style.paddingRight;
+
+        document.body.style.overflow = 'hidden';
+        if (scrollbarWidth > 0) {
+          document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+      }
+
+      _unlockBodyScroll() {
+        document.body.style.overflow = this._previousBodyOverflow;
+        document.body.style.paddingRight = this._previousBodyPaddingRight;
+      }
+
+      open() {
+        if (this._isOpen) return;
+        this._isOpen = true;
+        this.element.classList.add('pkv-modal--show');
+        this._lockBodyScroll();
+        document.addEventListener('keydown', this._onKeyDown);
+      }
+
+      close() {
+        if (!this._isOpen) return;
+        this._isOpen = false;
+        this.element.classList.remove('pkv-modal--show');
+        this._unlockBodyScroll();
+        document.removeEventListener('keydown', this._onKeyDown);
+      }
+
+      isOpen() {
+        return this._isOpen;
+      }
+    }
+
+    class PkvPagination {
+      constructor(element, options = {}) {
+        this.element = element;
+        this.options = {
+          currentPage: 1,
+          pageSize: 25,
+          totalItems: 0,
+          onPageChange: null,
+          onPageSizeChange: null,
+          pageSizeOptions: [10, 25, 50, 100],
+          ...options
+        };
+
+        this.currentPage = this.options.currentPage;
+        this.pageSize = this.options.pageSize;
+
+        this.render();
+      }
+
+      render() {
+        const totalPages = Math.ceil(this.options.totalItems / this.pageSize) || 1;
+        const startItem = (this.currentPage - 1) * this.pageSize + 1;
+        const endItem = Math.min(this.currentPage * this.pageSize, this.options.totalItems);
+
+        const leftSection = document.createElement('div');
+        leftSection.className = 'pkv-pagination__left';
+
+        const label = document.createElement('span');
+        label.className = 'pkv-pagination__label';
+        label.textContent = 'Items per page:';
+
+        const controls = document.createElement('div');
+        controls.className = 'pkv-pagination__controls';
+
+        this.options.pageSizeOptions.forEach((size) => {
+          const btn = document.createElement('button');
+          btn.className = 'pkv-pagination__btn';
+          btn.textContent = size;
+          if (size === this.pageSize) {
+            btn.classList.add('pkv-pagination__btn--active');
+          }
+          btn.addEventListener('click', () => {
+            if (size === this.pageSize) return;
+            this.pageSize = size;
+            this.currentPage = 1;
+            if (typeof this.options.onPageSizeChange === 'function') {
+              this.options.onPageSizeChange(size);
+            }
+            this.render();
+          });
+          controls.appendChild(btn);
+        });
+
+        const info = document.createElement('span');
+        info.className = 'pkv-pagination__info';
+        info.textContent = `Showing ${startItem}–${endItem} of ${this.options.totalItems}`;
+
+        leftSection.appendChild(label);
+        leftSection.appendChild(controls);
+        leftSection.appendChild(info);
+
+        const rightSection = document.createElement('div');
+        rightSection.className = 'pkv-pagination__right';
+
+        const navControls = document.createElement('div');
+        navControls.className = 'pkv-pagination__controls';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'pkv-pagination__btn';
+        prevBtn.textContent = 'Prev';
+        prevBtn.disabled = this.currentPage === 1;
+        prevBtn.addEventListener('click', () => this._goToPage(this.currentPage - 1));
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'pkv-pagination__btn';
+        nextBtn.textContent = 'Next';
+        nextBtn.disabled = this.currentPage === totalPages;
+        nextBtn.addEventListener('click', () => this._goToPage(this.currentPage + 1));
+
+        navControls.appendChild(prevBtn);
+        navControls.appendChild(nextBtn);
+
+        const numbers = document.createElement('div');
+        numbers.className = 'pkv-pagination__numbers';
+        numbers.appendChild(this._buildPageButtons(totalPages));
+
+        rightSection.appendChild(navControls);
+        rightSection.appendChild(numbers);
+
+        this.element.innerHTML = '';
+        this.element.className = 'pkv-pagination';
+        this.element.appendChild(leftSection);
+        this.element.appendChild(rightSection);
+      }
+
+      _buildPageButtons(totalPages) {
+        const fragment = document.createDocumentFragment();
+        const pages = this._getPageList(totalPages);
+
+        pages.forEach((page) => {
+          if (page === '...') {
+            const ellipsis = document.createElement('span');
+            ellipsis.className = 'pkv-pagination__ellipsis';
+            ellipsis.textContent = '...';
+            fragment.appendChild(ellipsis);
+          } else {
+            const btn = document.createElement('button');
+            btn.className = 'pkv-pagination__btn';
+            btn.textContent = page;
+            if (page === this.currentPage) {
+              btn.classList.add('pkv-pagination__btn--active');
+            }
+            btn.addEventListener('click', () => this._goToPage(page));
+            fragment.appendChild(btn);
+          }
+        });
+
+        return fragment;
+      }
+
+      _getPageList(totalPages) {
+        const current = this.currentPage;
+        const pages = [];
+
+        if (totalPages <= 7) {
+          for (let i = 1; i <= totalPages; i++) {
+            pages.push(i);
+          }
+          return pages;
+        }
+
+        pages.push(1);
+
+        if (current > 3) {
+          pages.push('...');
+        }
+
+        const rangeStart = Math.max(2, current - 1);
+        const rangeEnd = Math.min(totalPages - 1, current + 1);
+
+        for (let i = rangeStart; i <= rangeEnd; i++) {
+          pages.push(i);
+        }
+
+        if (current < totalPages - 2) {
+          pages.push('...');
+        }
+
+        pages.push(totalPages);
+
+        return pages;
+      }
+
+      _goToPage(page) {
+        const totalPages = Math.ceil(this.options.totalItems / this.pageSize) || 1;
+        if (page < 1 || page > totalPages || page === this.currentPage) return;
+
+        this.currentPage = page;
+        if (typeof this.options.onPageChange === 'function') {
+          this.options.onPageChange(page);
+        }
+        this.render();
+      }
+    }
+
+    class PkvNoteEditor {
+      constructor(element, options = {}) {
+        this.element = element;
+        this.value = options.value || '';
+        this.onSave = options.onSave || null;
+        this.onDelete = options.onDelete || null;
+        this.placeholder = options.placeholder || 'Add a note...';
+
+        this._originalValue = this.value;
+        this._buildDOM();
+        this._bindEvents();
+        this._applyState();
+      }
+
+      _buildDOM() {
+        this.element.classList.add('pkv-note-editor');
+
+        this.input = document.createElement('input');
+        this.input.classList.add('pkv-note-editor__input');
+        this.input.placeholder = this.placeholder;
+
+        this.editBtn = document.createElement('button');
+        this.editBtn.classList.add('pkv-note-editor__btn', 'pkv-note-editor__btn--edit');
+        this.editBtn.innerHTML = '\u270E';
+        this.editBtn.title = 'Edit';
+
+        this.deleteBtn = document.createElement('button');
+        this.deleteBtn.classList.add('pkv-note-editor__btn', 'pkv-note-editor__btn--del');
+        this.deleteBtn.innerHTML = '&times;';
+        this.deleteBtn.title = 'Delete';
+
+        this.saveBtn = document.createElement('button');
+        this.saveBtn.classList.add('pkv-note-editor__btn', 'pkv-note-editor__btn--save');
+        this.saveBtn.innerHTML = '\u2713';
+        this.saveBtn.title = 'Save';
+
+        this.element.appendChild(this.input);
+        this.element.appendChild(this.editBtn);
+        this.element.appendChild(this.deleteBtn);
+        this.element.appendChild(this.saveBtn);
+      }
+
+      _applyState() {
+        if (this.value) {
+          this.element.classList.add('pkv-note-editor--has-note', 'pkv-note-editor--readonly');
+          this.input.value = this.value;
+          this.input.readOnly = true;
+          this.saveBtn.style.display = 'none';
+        } else {
+          this.element.classList.add('pkv-note-editor--empty');
+          this.input.value = '';
+          this.input.readOnly = true;
+          this.saveBtn.style.display = 'none';
+          this.editBtn.style.display = 'none';
+          this.deleteBtn.style.display = 'none';
+        }
+      }
+
+      _bindEvents() {
+        this.input.addEventListener('click', () => {
+          if (this.element.classList.contains('pkv-note-editor--empty')) {
+            this._enterEditMode();
+          }
+        });
+
+        this.editBtn.addEventListener('click', () => this._enterEditMode());
+        this.saveBtn.addEventListener('click', () => this._save());
+        this.deleteBtn.addEventListener('click', () => this._delete());
+
+        this.input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            this._save();
+          } else if (e.key === 'Escape') {
+            this._cancel();
+          }
+        });
+      }
+
+      _enterEditMode() {
+        this.element.classList.remove('pkv-note-editor--readonly', 'pkv-note-editor--empty');
+        this.element.classList.add('pkv-note-editor--editing');
+        this.input.readOnly = false;
+        this.input.focus();
+        this.saveBtn.style.display = '';
+
+        if (this.element.classList.contains('pkv-note-editor--has-note')) {
+          this.editBtn.style.display = 'none';
+          this.deleteBtn.style.display = 'none';
+        }
+      }
+
+      _save() {
+        const newValue = this.input.value.trim();
+
+        this.value = newValue;
+        this._originalValue = newValue;
+
+        if (typeof this.onSave === 'function') {
+          this.onSave(this.value);
+        }
+
+        this._exitEditMode();
+      }
+
+      _cancel() {
+        this.input.value = this._originalValue;
+        this._exitEditMode();
+      }
+
+      _delete() {
+        if (typeof this.onDelete === 'function') {
+          this.onDelete();
+        }
+      }
+
+      _exitEditMode() {
+        this.element.classList.remove('pkv-note-editor--editing');
+
+        if (this.value) {
+          this.element.classList.add('pkv-note-editor--readonly');
+          this.input.readOnly = true;
+          this.editBtn.style.display = '';
+          this.deleteBtn.style.display = '';
+          this.element.classList.add('pkv-note-editor--has-note');
+        } else {
+          this.element.classList.add('pkv-note-editor--empty');
+          this.input.readOnly = true;
+          this.editBtn.style.display = 'none';
+          this.deleteBtn.style.display = 'none';
+          this.element.classList.remove('pkv-note-editor--has-note');
+        }
+
+        this.saveBtn.style.display = 'none';
+      }
+    }
+
+    class PkvPasswordField {
+      constructor(element) {
+        this.element = element;
+        this.input = element.querySelector('.pkv-password-field__input');
+        this.toggle = element.querySelector('.pkv-password-field__toggle');
+
+        if (!this.input || !this.toggle) {
+          throw new Error('PkvPasswordField: element must contain .pkv-password-field__input and .pkv-password-field__toggle');
+        }
+
+        this.toggle.addEventListener('click', () => this._handleToggle());
+      }
+
+      _handleToggle() {
+        const isPassword = this.input.type === 'password';
+        this.input.type = isPassword ? 'text' : 'password';
+        this.toggle.textContent = isPassword ? '🔒' : '👁';
+        this.toggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      }
+    }
+
+    class PkvFilterMenu {
+      constructor(element, options = {}) {
+        this.element = element;
+        this.options = options;
+        this.isOpen = false;
+
+        this.trigger = this.element.querySelector('.pkv-filter-menu__trigger');
+        this.menu = this.element.querySelector('.pkv-filter-menu__menu');
+
+        if (Array.isArray(this.options.options) && this.options.options.length > 0) {
+          this._renderOptions(this.options.options);
+        }
+
+        this.checkboxes = Array.from(this.menu.querySelectorAll('input[type="checkbox"]'));
+
+        this._onTriggerClick = this._onTriggerClick.bind(this);
+        this._onOptionClick = this._onOptionClick.bind(this);
+        this._onCheckboxChange = this._onCheckboxChange.bind(this);
+        this._onDocumentClick = this._onDocumentClick.bind(this);
+        this._onKeydown = this._onKeydown.bind(this);
+
+        this.trigger.addEventListener('click', this._onTriggerClick);
+        this.menu.addEventListener('click', this._onOptionClick);
+        this.checkboxes.forEach((cb) => {
+          cb.addEventListener('change', this._onCheckboxChange);
+        });
+      }
+
+      _renderOptions(optionDefs) {
+        this.menu.innerHTML = '';
+        optionDefs.forEach((def) => {
+          const label = document.createElement('label');
+          label.className = 'pkv-filter-menu__option';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = def.value;
+          checkbox.checked = !!def.checked;
+          const span = document.createElement('span');
+          span.textContent = def.label;
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          this.menu.appendChild(label);
+        });
+      }
+
+      _onTriggerClick(event) {
+        event.stopPropagation();
+        this.toggle();
+      }
+
+      _onOptionClick(event) {
+        const option = event.target.closest('.pkv-filter-menu__option');
+        if (!option) return;
+
+        const checkbox = option.querySelector('input[type="checkbox"]');
+        if (!checkbox) return;
+
+        if (event.target !== checkbox) {
+          event.preventDefault();
+          checkbox.checked = !checkbox.checked;
+          this._onCheckboxChange();
+        }
+      }
+
+      _onCheckboxChange() {
+        if (typeof this.options.onChange === 'function') {
+          this.options.onChange(this.getCheckedValues());
+        }
+      }
+
+      _onDocumentClick(event) {
+        if (!this.element.contains(event.target)) {
+          this.close();
+        }
+      }
+
+      _onKeydown(event) {
+        if (event.key === 'Escape') {
+          this.close();
+        }
+      }
+
+      toggle() {
+        if (this.isOpen) {
+          this.close();
+        } else {
+          this.open();
+        }
+      }
+
+      open() {
+        if (this.isOpen) return;
+        this.isOpen = true;
+        this.element.classList.add('pkv-filter-menu--open');
+        if (this.trigger) {
+          this.trigger.setAttribute('aria-expanded', 'true');
+        }
+        document.addEventListener('click', this._onDocumentClick);
+        document.addEventListener('keydown', this._onKeydown);
+      }
+
+      close() {
+        if (!this.isOpen) return;
+        this.isOpen = false;
+        this.element.classList.remove('pkv-filter-menu--open');
+        if (this.trigger) {
+          this.trigger.setAttribute('aria-expanded', 'false');
+        }
+        document.removeEventListener('click', this._onDocumentClick);
+        document.removeEventListener('keydown', this._onKeydown);
+      }
+
+      getCheckedValues() {
+        const values = new Set();
+        this.checkboxes.forEach((cb) => {
+          if (cb.checked) {
+            values.add(cb.value);
+          }
+        });
+        return values;
+      }
+
+      setCheckedValues(values) {
+        const valueSet = new Set(values);
+        this.checkboxes.forEach((cb) => {
+          cb.checked = valueSet.has(cb.value);
+        });
+        if (typeof this.options.onChange === 'function') {
+          this.options.onChange(this.getCheckedValues());
+        }
+      }
+
+      destroy() {
+        this.close();
+        this.trigger.removeEventListener('click', this._onTriggerClick);
+        this.menu.removeEventListener('click', this._onOptionClick);
+        this.checkboxes.forEach((cb) => {
+          cb.removeEventListener('change', this._onCheckboxChange);
+        });
+      }
+    }
+
+    class PkvToast {
+      static _instance = null;
+
+      constructor() {
+        if (PkvToast._instance) {
+          return PkvToast._instance;
+        }
+        this._container = null;
+        PkvToast._instance = this;
+      }
+
+      static get instance() {
+        if (!PkvToast._instance) {
+          PkvToast._instance = new PkvToast();
+        }
+        return PkvToast._instance;
+      }
+
+      _ensureContainer() {
+        if (!this._container || !document.body.contains(this._container)) {
+          this._container = document.createElement('div');
+          this._container.className = 'pkv-toast-container';
+          document.body.appendChild(this._container);
+        }
+        return this._container;
+      }
+
+      _show(message, type = 'info', duration = 3000) {
+        const container = this._ensureContainer();
+
+        const toast = document.createElement('div');
+        toast.className = `pkv-toast pkv-toast--${type}`;
+
+        const text = document.createElement('span');
+        text.textContent = message;
+        toast.appendChild(text);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'pkv-toast__close';
+        closeBtn.setAttribute('aria-label', 'Close');
+        closeBtn.innerHTML = '&times;';
+        toast.appendChild(closeBtn);
+
+        container.appendChild(toast);
+
+        let timeoutId;
+
+        const dismiss = () => {
+          if (timeoutId) clearTimeout(timeoutId);
+          if (toast.parentElement) {
+            toast.remove();
+          }
+          if (container.children.length === 0 && container.parentElement) {
+            container.remove();
+            this._container = null;
+          }
+        };
+
+        closeBtn.addEventListener('click', dismiss);
+
+        if (duration > 0) {
+          timeoutId = setTimeout(dismiss, duration);
+        }
+
+        return toast;
+      }
+
+      static show(message, type = 'info', duration = 3000) {
+        return PkvToast.instance._show(message, type, duration);
+      }
+
+      static success(message, duration = 3000) {
+        return PkvToast.show(message, 'success', duration);
+      }
+
+      static error(message, duration = 3000) {
+        return PkvToast.show(message, 'error', duration);
+      }
+
+      static info(message, duration = 3000) {
+        return PkvToast.show(message, 'info', duration);
+      }
+    }
+
+    class PkvTabs {
+      constructor(element) {
+        if (!(element instanceof HTMLElement)) {
+          throw new TypeError('PkvTabs constructor expects a DOM element.');
+        }
+
+        this.element = element;
+        this.tabs = Array.from(this.element.querySelectorAll('.pkv-tabs__tab'));
+        this.panels = Array.from(this.element.querySelectorAll('.pkv-tabs__panel'));
+
+        if (this.tabs.length === 0) {
+          throw new Error('PkvTabs: no tab buttons found.');
+        }
+
+        this._activeIndex = this.tabs.findIndex(tab => tab.classList.contains('pkv-tabs__tab--active'));
+        if (this._activeIndex === -1) {
+          this._activeIndex = 0;
+        }
+
+        this._onTabClick = this._onTabClick.bind(this);
+        this._onKeyDown = this._onKeyDown.bind(this);
+
+        this.tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => this.switchTo(index));
+        });
+
+        this.element.addEventListener('keydown', this._onKeyDown);
+      }
+
+      _onTabClick(event) {
+        const index = this.tabs.indexOf(event.currentTarget);
+        if (index !== -1) {
+          this.switchTo(index);
+        }
+      }
+
+      _onKeyDown(event) {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          const nextIndex = (this._activeIndex + 1) % this.tabs.length;
+          this.switchTo(nextIndex);
+          this.tabs[nextIndex].focus();
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const prevIndex = (this._activeIndex - 1 + this.tabs.length) % this.tabs.length;
+          this.switchTo(prevIndex);
+          this.tabs[prevIndex].focus();
+        }
+      }
+
+      switchTo(index) {
+        if (index < 0 || index >= this.tabs.length) {
+          throw new RangeError(`PkvTabs: index ${index} is out of range.`);
+        }
+
+        if (this._activeIndex === index) return;
+
+        const currentTab = this.tabs[this._activeIndex];
+        const currentPanel = this.panels[this._activeIndex];
+        const nextTab = this.tabs[index];
+        const nextPanel = this.panels[index];
+
+        if (currentTab) {
+          currentTab.classList.remove('pkv-tabs__tab--active');
+          currentTab.setAttribute('aria-selected', 'false');
+        }
+        if (currentPanel) {
+          currentPanel.classList.remove('pkv-tabs__panel--active');
+        }
+
+        nextTab.classList.add('pkv-tabs__tab--active');
+        nextTab.setAttribute('aria-selected', 'true');
+        if (nextPanel) {
+          nextPanel.classList.add('pkv-tabs__panel--active');
+        }
+
+        this._activeIndex = index;
+      }
+
+      getActiveIndex() {
+        return this._activeIndex;
+      }
+    }
+
+    // ============================================================
+    // Gallery wiring (unchanged)
+    // ============================================================
+
+    // Buttons
+    document.getElementById('btn-primary').addEventListener('click', () => PkvToast.success('Primary clicked!'));
+    document.getElementById('btn-danger').addEventListener('click', () => PkvToast.error('Danger clicked!'));
+    document.getElementById('btn-secondary').addEventListener('click', () => PkvToast.info('Secondary clicked!'));
+    document.getElementById('btn-subtle').addEventListener('click', () => PkvToast.info('Subtle clicked!'));
+
+    // Dropdown
+    const dropdownSelected = document.getElementById('dropdown-selected');
+    new PkvDropdown(document.getElementById('dropdown-demo'), {
+      onSelect: (value, text) => {
+        dropdownSelected.textContent = text;
+        PkvToast.success(`Selected: ${text}`);
+      },
+      onManage: () => PkvToast.info('Manage clicked')
+    });
+
+    // Modal
+    const modal = new PkvModal('demo-modal');
+    document.getElementById('open-modal-btn').addEventListener('click', () => modal.open());
+    document.querySelectorAll('[data-modal-close]').forEach(btn => {
+      btn.addEventListener('click', () => modal.close());
+    });
+
+    // Pagination
+    new PkvPagination(document.getElementById('pagination-demo'), {
+      currentPage: 1,
+      pageSize: 10,
+      totalItems: 120,
+      pageSizeOptions: [10, 25, 50],
+      onPageChange: (page) => console.log('Page:', page),
+      onPageSizeChange: (size) => console.log('Size:', size)
+    });
+
+    // Note Editor - with note
+    new PkvNoteEditor(document.getElementById('note-editor-with-note'), {
+      value: 'Calibrated last week, needs recheck before next deployment.',
+      placeholder: 'Add a note...',
+      onSave: (value) => PkvToast.success('Note saved!'),
+      onDelete: () => PkvToast.info('Note deleted')
+    });
+
+    // Note Editor - empty
+    new PkvNoteEditor(document.getElementById('note-editor-empty'), {
+      value: '',
+      placeholder: 'Click to add a note...',
+      onSave: (value) => PkvToast.success('Note saved!'),
+      onDelete: () => PkvToast.info('Note deleted')
+    });
+
+    // Password Fields
+    ['password-demo-1', 'password-demo-2', 'password-demo-3'].forEach(id => {
+      new PkvPasswordField(document.getElementById(id));
+    });
+
+    // Filter Menu
+    const filterLabels = { id: 'ID', name: 'Name', status: 'Status', location: 'Location', assigned: 'Assigned To' };
+    const filterSelected = document.getElementById('filter-selected');
+    const updateFilterDisplay = (checkedValues) => {
+      const values = Array.from(checkedValues);
+      filterSelected.textContent = values.length ? values.map(v => filterLabels[v] || v).join(', ') : 'None';
+    };
+    new PkvFilterMenu(document.getElementById('filter-menu-demo'), {
+      onChange: (checkedValues) => {
+        updateFilterDisplay(checkedValues);
+        console.log('Checked:', Array.from(checkedValues));
+      }
+    });
+
+    // Toast triggers
+    document.getElementById('btn-success').addEventListener('click', () => {
+      PkvToast.success('Operation completed successfully!');
+    });
+    document.getElementById('btn-error').addEventListener('click', () => {
+      PkvToast.error('Something went wrong. Please try again.');
+    });
+    document.getElementById('btn-info').addEventListener('click', () => {
+      PkvToast.info('Here is some useful information for you.');
+    });
+
+    // Tabs
+    new PkvTabs(document.getElementById('demo-tabs'));
+
+    // Copy code blocks on click
+    document.querySelectorAll('.code-block').forEach(block => {
+      block.style.cursor = 'pointer';
+      block.title = 'Click to copy';
+      block.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(block.textContent);
+          PkvToast.success('Copied!');
+        } catch (err) {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand('copy');
+          selection.removeAllRanges();
+          PkvToast.success('Copied!');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

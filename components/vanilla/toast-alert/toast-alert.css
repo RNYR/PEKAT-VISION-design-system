@@ -1,0 +1,59 @@
+@import url('../../../tokens/tokens.css');
+
+.pkv-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--pkv-z-toast, 700);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.pkv-toast {
+  padding: var(--pkv-space-lg) var(--pkv-space-xl);
+  border-radius: var(--pkv-radius-lg);
+  box-shadow: var(--pkv-shadow-md);
+  display: flex;
+  align-items: center;
+  gap: var(--pkv-space-md);
+  font-size: var(--pkv-font-size-base);
+  font-family: var(--pkv-font-family);
+  animation: pkv-toast-in 0.3s ease;
+}
+
+.pkv-toast--success {
+  background: var(--pkv-success);
+  color: #fff;
+}
+
+.pkv-toast--error {
+  background: var(--pkv-error);
+  color: #fff;
+}
+
+.pkv-toast--info {
+  background: var(--pkv-accent);
+  color: #fff;
+}
+
+.pkv-toast__close {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: auto;
+}
+
+@keyframes pkv-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

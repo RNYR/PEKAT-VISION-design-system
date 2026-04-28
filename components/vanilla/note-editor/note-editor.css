@@ -1,0 +1,101 @@
+@import url('../../../tokens/tokens.css');
+
+.pkv-note-editor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pkv-note-editor__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--pkv-control-height);
+  padding: 0 12px;
+  border-radius: var(--pkv-radius-lg);
+  border: 1px solid var(--pkv-border);
+  background: #fff;
+  color: var(--pkv-text-primary);
+  font-size: var(--pkv-font-size-base);
+  font-family: var(--pkv-font-family);
+  outline: none;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.pkv-note-editor__input:focus {
+  border-color: var(--pkv-accent);
+}
+
+.pkv-note-editor__input::placeholder {
+  color: var(--pkv-text-muted);
+}
+
+.pkv-note-editor--readonly .pkv-note-editor__input {
+  cursor: default;
+}
+
+.pkv-note-editor__btn {
+  width: var(--pkv-control-height);
+  height: var(--pkv-control-height);
+  border: none;
+  border-radius: var(--pkv-radius-lg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex: 0 0 auto;
+  font-family: var(--pkv-font-family);
+  line-height: 1;
+}
+
+.pkv-note-editor__btn--edit {
+  background: var(--pkv-accent);
+  color: #fff;
+  font-size: 16px;
+}
+
+.pkv-note-editor__btn--del {
+  background: var(--pkv-error);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pkv-note-editor__btn--save {
+  background: var(--pkv-success);
+  color: #fff;
+  font-size: 16px;
+}
+
+/* Hover reveal for note editors that have a note */
+.pkv-note-editor--has-note .pkv-note-editor__btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.pkv-note-editor--has-note:hover .pkv-note-editor__btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Edit mode: always show save, hide edit/delete */
+.pkv-note-editor--editing .pkv-note-editor__btn--save {
+  opacity: 1;
+  pointer-events: auto;
+  display: flex;
+}
+
+.pkv-note-editor--editing .pkv-note-editor__btn--edit,
+.pkv-note-editor--editing .pkv-note-editor__btn--del {
+  display: none;
+}
+
+/* Empty state: hide edit/delete by default */
+.pkv-note-editor--empty .pkv-note-editor__btn--edit,
+.pkv-note-editor--empty .pkv-note-editor__btn--del {
+  display: none;
+}

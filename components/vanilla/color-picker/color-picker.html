@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Color Picker Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="color-picker.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(247, 250, 253);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--pkv-text-primary);
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .open-picker-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: rgb(10, 153, 209);
+      color: #fff;
+      transition: background-color 0.2s ease;
+    }
+    .open-picker-btn:hover {
+      background: rgb(8, 130, 180);
+    }
+    .color-preview-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      background: #0A99D1;
+    }
+    .color-label {
+      font-size: 13px;
+      color: rgba(3, 46, 63, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Color Picker Component</h1>
+    <p style="font-size: 13px; color: rgba(3, 46, 63, 0.6); margin: 0 0 24px;">
+      A self-contained color picker for customizing status colors. Click the button to open the picker.
+    </p>
+
+    <div class="demo-row">
+      <button class="open-picker-btn" id="open-picker-btn">Open Color Picker</button>
+      <div class="color-preview-box" id="color-preview-box"></div>
+      <span class="color-label" id="color-label">#0A99D1</span>
+    </div>
+  </div>
+
+  <!-- Color Picker -->
+  <div class="pkv-color-picker" id="color-picker">
+    <canvas class="pkv-color-picker__sv" width="192" height="120"></canvas>
+    <canvas class="pkv-color-picker__hue" width="192" height="16"></canvas>
+    <div class="pkv-color-picker__preview-row">
+      <div class="pkv-color-picker__preview"></div>
+      <input type="text" class="pkv-color-picker__hex" value="#0A99D1" maxlength="7">
+    </div>
+    <div class="pkv-color-picker__actions">
+      <button class="pkv-color-picker__apply">Apply</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PkvColorPicker } from './color-picker.js';
+
+    const pickerElement = document.getElementById('color-picker');
+    const openBtn = document.getElementById('open-picker-btn');
+    const previewBox = document.getElementById('color-preview-box');
+    const colorLabel = document.getElementById('color-label');
+
+    const picker = new PkvColorPicker(pickerElement, {
+      onApply: (hex) => {
+        previewBox.style.backgroundColor = hex;
+        colorLabel.textContent = hex;
+      }
+    });
+
+    openBtn.addEventListener('click', (e) => {
+      const rect = openBtn.getBoundingClientRect();
+      pickerElement.style.left = `${rect.left}px`;
+      pickerElement.style.top = `${rect.bottom + 8}px`;
+      picker.show();
+    });
+
+    // Close picker when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!pickerElement.contains(e.target) && e.target !== openBtn) {
+        picker.hide();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Button Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="button.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(3, 46, 63);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #fff;
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .variant-group h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .dark-bg .pkv-button--secondary,
+    .dark-bg .pkv-button--subtle {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .dark-bg .pkv-button--secondary:hover:not(:disabled),
+    .dark-bg .pkv-button--subtle:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Button Component</h1>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.6); margin: 0 0 24px;">
+      All four variants of the PEKAT VISION button, shown on the brand background.
+    </p>
+
+    <div class="variant-group">
+      <h3>Primary</h3>
+      <div class="button-row dark-bg">
+        <button class="pkv-button pkv-button--primary">Primary</button>
+        <button class="pkv-button pkv-button--primary" disabled>Primary Disabled</button>
+      </div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Danger</h3>
+      <div class="button-row dark-bg">
+        <button class="pkv-button pkv-button--danger">Danger</button>
+        <button class="pkv-button pkv-button--danger" disabled>Danger Disabled</button>
+      </div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Secondary</h3>
+      <div class="button-row dark-bg">
+        <button class="pkv-button pkv-button--secondary">Secondary</button>
+        <button class="pkv-button pkv-button--secondary" disabled>Secondary Disabled</button>
+      </div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Subtle</h3>
+      <div class="button-row dark-bg">
+        <button class="pkv-button pkv-button--subtle">Subtle</button>
+        <button class="pkv-button pkv-button--subtle" disabled>Subtle Disabled</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createButton } from './button.js';
+
+    // Example: dynamically add a button
+    const container = document.querySelector('.preview-container');
+    const dynamicGroup = document.createElement('div');
+    dynamicGroup.className = 'variant-group';
+    dynamicGroup.innerHTML = '<h3>Dynamically Created</h3>';
+    const row = document.createElement('div');
+    row.className = 'button-row dark-bg';
+    const dynamicBtn = createButton('Dynamic Primary', 'primary', () => alert('Clicked!'));
+    row.appendChild(dynamicBtn);
+    dynamicGroup.appendChild(row);
+    container.appendChild(dynamicGroup);
+  </script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Equipment Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tokens -->
+  <link rel="stylesheet" href="../../tokens/tokens.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../../components/vanilla/button/button.css" />
+  <link rel="stylesheet" href="../../components/vanilla/input/input.css" />
+  <link rel="stylesheet" href="../../components/vanilla/card/card.css" />
+  <link rel="stylesheet" href="../../components/vanilla/status-badge/status-badge.css" />
+  <link rel="stylesheet" href="../../components/vanilla/table/table.css" />
+  <link rel="stylesheet" href="../../components/vanilla/pagination/pagination.css" />
+  <link rel="stylesheet" href="../../components/vanilla/filter-menu/filter-menu.css" />
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--pkv-font-family);
+      background: var(--pkv-bg);
+      color: var(--pkv-text-primary);
+      line-height: var(--pkv-line-height);
+      min-height: 100vh;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      max-width: var(--pkv-max-content-width);
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo__icon {
+      width: 36px;
+      height: 36px;
+      background: var(--pkv-accent);
+      border-radius: var(--pkv-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .logo__text {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo__text span {
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .page-content {
+      padding: 0 40px 40px;
+      max-width: var(--pkv-max-content-width);
+      margin: 0 auto;
+    }
+
+    .pkv-card {
+      width: 100%;
+      max-width: none;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .toolbar__left,
+    .toolbar__right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding-left: 36px;
+    }
+
+    .search-wrapper__icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pkv-text-muted);
+      pointer-events: none;
+    }
+
+    .admin-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pkv-text-secondary);
+      font-size: var(--pkv-font-size-sm);
+      font-weight: var(--pkv-font-weight-medium);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .admin-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--pkv-accent);
+      cursor: pointer;
+    }
+
+    .admin-col {
+      display: none;
+    }
+
+    .admin-col--visible {
+      display: table-cell;
+    }
+
+    .action-btn {
+      padding: 6px 10px;
+      border-radius: var(--pkv-radius-md);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--pkv-font-size-sm);
+      font-weight: var(--pkv-font-weight-medium);
+      color: var(--pkv-text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(10, 153, 209, 0.1);
+      color: var(--pkv-accent);
+    }
+
+    .action-btn--delete:hover {
+      background: rgba(224, 102, 102, 0.1);
+      color: var(--pkv-error);
+    }
+
+    .pkv-table th:last-child,
+    .pkv-table td:last-child {
+      text-align: right;
+    }
+
+    .type-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--pkv-radius-lg);
+      font-size: var(--pkv-font-size-xs);
+      font-weight: var(--pkv-font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .type-tag--hardware {
+      background: rgba(10, 153, 209, 0.12);
+      color: rgb(8, 130, 180);
+    }
+
+    .type-tag--software {
+      background: rgba(204, 153, 255, 0.15);
+      color: #8a5cb8;
+    }
+
+    .note-text {
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--pkv-text-secondary);
+    }
+
+    .pkv-filter-menu__trigger {
+      height: var(--pkv-control-height);
+      min-height: var(--pkv-control-height);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="logo">
+      <div class="logo__icon">PV</div>
+      <div class="logo__text">PEKAT <span>VISION</span></div>
+    </div>
+    <label class="admin-toggle">
+      <input type="checkbox" id="admin-toggle">
+      Admin Mode
+    </label>
+  </header>
+
+  <main class="page-content">
+    <div class="pkv-card">
+      <div class="pkv-card__header">
+        <div>
+          <h1 class="pkv-card__title">Equipment Log</h1>
+          <p class="pkv-card__note">Track and manage all hardware and software assets across projects.</p>
+        </div>
+        <div class="pkv-card__controls">
+          <button class="pkv-button pkv-button--secondary">Export</button>
+          <button class="pkv-button pkv-button--primary">Add Equipment</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar__left">
+          <div class="search-wrapper">
+            <span class="search-wrapper__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="search" class="pkv-input" placeholder="Search equipment..." id="search-input">
+          </div>
+          <div class="pkv-filter-menu" id="filter-menu">
+            <button class="pkv-filter-menu__trigger" aria-label="Filter columns" aria-haspopup="true" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            </button>
+            <div class="pkv-filter-menu__menu" role="menu">
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="id" checked><span>ID</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="name" checked><span>Name</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="sn" checked><span>SN/PN</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="type" checked><span>Type</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="status" checked><span>Status</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="sent" checked><span>Sent Date</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="return" checked><span>Return Date</span></label>
+              <label class="pkv-filter-menu__option"><input type="checkbox" value="note" checked><span>Note</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pkv-table-wrap">
+        <table class="pkv-table" id="equipment-table">
+          <thead>
+            <tr>
+              <th data-col="id">ID</th>
+              <th data-col="name">Name</th>
+              <th data-col="sn">SN/PN</th>
+              <th data-col="type">Type</th>
+              <th data-col="status">Status</th>
+              <th data-col="sent">Sent Date</th>
+              <th data-col="return">Return Date</th>
+              <th data-col="note">Note</th>
+              <th class="admin-col" data-col="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr>
+              <td data-col="id">1</td>
+              <td data-col="name">Industrial Camera</td>
+              <td data-col="sn">CAM-2024-001</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--feas">Feasibility</span></td>
+              <td data-col="sent">2024-01-15</td>
+              <td data-col="return">2024-03-20</td>
+              <td data-col="note"><span class="note-text">Needs calibration before deployment</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">2</td>
+              <td data-col="name">Laser Sensor</td>
+              <td data-col="sn">LSR-8872</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--devel">Development</span></td>
+              <td data-col="sent">2024-02-01</td>
+              <td data-col="return">2024-04-15</td>
+              <td data-col="note"><span class="note-text">Prototype unit for testing</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">3</td>
+              <td data-col="name">Vision License</td>
+              <td data-col="sn">LIC-VIS-99</td>
+              <td data-col="type"><span class="type-tag type-tag--software">Software</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--sales">Sales</span></td>
+              <td data-col="sent">2024-01-20</td>
+              <td data-col="return">2024-12-31</td>
+              <td data-col="note"><span class="note-text">Annual enterprise license</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">4</td>
+              <td data-col="name">Calibration Kit</td>
+              <td data-col="sn">CAL-2023-45</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--custom" style="--pkv-status-custom: #e69138;">Customer</span></td>
+              <td data-col="sent">2023-11-10</td>
+              <td data-col="return">2024-02-28</td>
+              <td data-col="note"><span class="note-text">Returned on time, good condition</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">5</td>
+              <td data-col="name">Test Unit</td>
+              <td data-col="sn">TST-1100</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--loaned">Loaned</span></td>
+              <td data-col="sent">2024-03-01</td>
+              <td data-col="return">2024-05-01</td>
+              <td data-col="note"><span class="note-text">For beta testing at partner site</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">6</td>
+              <td data-col="name">Control PC</td>
+              <td data-col="sn">PC-CTRL-01</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--feas">Feasibility</span></td>
+              <td data-col="sent">2024-02-20</td>
+              <td data-col="return">2024-04-20</td>
+              <td data-col="note"><span class="note-text">High performance workstation</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">7</td>
+              <td data-col="name">API Access</td>
+              <td data-col="sn">API-2024-12</td>
+              <td data-col="type"><span class="type-tag type-tag--software">Software</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--devel">Development</span></td>
+              <td data-col="sent">2024-03-10</td>
+              <td data-col="return">2024-09-10</td>
+              <td data-col="note"><span class="note-text">Developer API access token</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">8</td>
+              <td data-col="name">Lighting Module</td>
+              <td data-col="sn">LED-MOD-22</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--sales">Sales</span></td>
+              <td data-col="sent">2024-01-05</td>
+              <td data-col="return">2024-06-30</td>
+              <td data-col="note"><span class="note-text">Demo unit for trade shows</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">9</td>
+              <td data-col="name">Vision Controller</td>
+              <td data-col="sn">VCL-9901</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--onsite">On Site</span></td>
+              <td data-col="sent">2024-02-15</td>
+              <td data-col="return">2024-05-15</td>
+              <td data-col="note"><span class="note-text">Deployed at manufacturing plant</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">10</td>
+              <td data-col="name">Lens Adapter</td>
+              <td data-col="sn">LNS-ADP-07</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--feas">Feasibility</span></td>
+              <td data-col="sent">2024-03-22</td>
+              <td data-col="return">2024-04-22</td>
+              <td data-col="note"><span class="note-text">Compatibility testing in progress</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">11</td>
+              <td data-col="name">Frame Grabber</td>
+              <td data-col="sn">FGB-2024-03</td>
+              <td data-col="type"><span class="type-tag type-tag--hardware">Hardware</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--devel">Development</span></td>
+              <td data-col="sent">2024-01-30</td>
+              <td data-col="return">2024-06-30</td>
+              <td data-col="note"><span class="note-text">New generation prototype</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-col="id">12</td>
+              <td data-col="name">Inspection SW</td>
+              <td data-col="sn">SW-INSP-11</td>
+              <td data-col="type"><span class="type-tag type-tag--software">Software</span></td>
+              <td data-col="status"><span class="pkv-status-badge pkv-status-badge--sales">Sales</span></td>
+              <td data-col="sent">2024-02-10</td>
+              <td data-col="return">2025-02-10</td>
+              <td data-col="note"><span class="note-text">Perpetual license with support</span></td>
+              <td class="admin-col" data-col="actions">
+                <button class="action-btn">Edit</button>
+                <button class="action-btn action-btn--delete">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="pagination"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { PkvPagination } from '../../components/vanilla/pagination/pagination.js';
+    import { PkvFilterMenu } from '../../components/vanilla/filter-menu/filter-menu.js';
+
+    // Pagination
+    new PkvPagination(document.getElementById('pagination'), {
+      currentPage: 1,
+      pageSize: 10,
+      totalItems: 12,
+      pageSizeOptions: [5, 10, 25, 50],
+      onPageChange: (page) => console.log('Page:', page),
+      onPageSizeChange: (size) => console.log('Page size:', size)
+    });
+
+    // Filter Menu
+    const filterMenu = new PkvFilterMenu(document.getElementById('filter-menu'), {
+      onChange: (checkedValues) => {
+        const values = Array.from(checkedValues);
+        document.querySelectorAll('#equipment-table th, #equipment-table td').forEach(cell => {
+          const col = cell.dataset.col;
+          if (!col || col === 'actions') return;
+          if (values.includes(col)) {
+            cell.style.display = '';
+          } else {
+            cell.style.display = 'none';
+          }
+        });
+      }
+    });
+
+    // Admin mode toggle
+    const adminToggle = document.getElementById('admin-toggle');
+    const adminCells = document.querySelectorAll('.admin-col');
+
+    adminToggle.addEventListener('change', () => {
+      const show = adminToggle.checked;
+      adminCells.forEach(cell => {
+        if (show) {
+          cell.classList.add('admin-col--visible');
+        } else {
+          cell.classList.remove('admin-col--visible');
+        }
+      });
+    });
+
+    // Search
+    const searchInput = document.getElementById('search-input');
+    const tableBody = document.getElementById('table-body');
+    const rows = Array.from(tableBody.querySelectorAll('tr'));
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase().trim();
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>

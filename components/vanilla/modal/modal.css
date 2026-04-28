@@ -1,0 +1,76 @@
+@import url('../../../tokens/tokens.css');
+
+.pkv-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  display: none;
+  z-index: 10000000;
+  padding: 20px;
+}
+
+.pkv-modal--show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pkv-modal__box {
+  width: min(520px, 100%);
+  background: #fff;
+  border-radius: var(--pkv-radius-2xl);
+  box-shadow: var(--pkv-shadow-lg);
+  padding: var(--pkv-space-3xl);
+}
+
+.pkv-modal__title {
+  font-size: var(--pkv-font-size-lg);
+  font-weight: var(--pkv-font-weight-semibold);
+  color: var(--pkv-text-primary);
+  margin: 0 0 var(--pkv-space-md);
+}
+
+.pkv-modal__text {
+  font-size: var(--pkv-font-size-md);
+  line-height: 1.5;
+  color: rgba(3, 46, 63, 0.9);
+  margin: 0 0 var(--pkv-space-lg);
+}
+
+.pkv-modal__footnote {
+  font-size: var(--pkv-font-size-sm);
+  color: var(--pkv-text-secondary);
+  margin: 0 0 var(--pkv-space-lg);
+}
+
+.pkv-modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.pkv-modal__section-label {
+  text-transform: uppercase;
+  font-weight: bold;
+  color: var(--pkv-text-muted);
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--pkv-space-sm);
+}
+
+.pkv-modal__input {
+  width: 100%;
+  border: 1px solid var(--pkv-border);
+  border-radius: var(--pkv-radius-lg);
+  padding: 8px 12px;
+  font-family: var(--pkv-font-family);
+  font-size: var(--pkv-font-size-base);
+  color: var(--pkv-text-primary);
+  box-sizing: border-box;
+  margin: 0 0 var(--pkv-space-lg);
+}
+
+.pkv-modal__input:focus {
+  outline: none;
+  border-color: var(--pkv-accent);
+}

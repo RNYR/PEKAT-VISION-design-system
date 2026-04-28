@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tokens -->
+  <link rel="stylesheet" href="../../tokens/tokens.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../../components/vanilla/button/button.css" />
+  <link rel="stylesheet" href="../../components/vanilla/card/card.css" />
+  <link rel="stylesheet" href="../../components/vanilla/tabs/tabs.css" />
+  <link rel="stylesheet" href="../../components/vanilla/toast-alert/toast-alert.css" />
+  <link rel="stylesheet" href="../../components/vanilla/empty-state/empty-state.css" />
+  <link rel="stylesheet" href="../../components/vanilla/status-badge/status-badge.css" />
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--pkv-font-family);
+      background: var(--pkv-bg);
+      color: var(--pkv-text-primary);
+      line-height: var(--pkv-line-height);
+      min-height: 100vh;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      max-width: var(--pkv-max-content-width);
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo__icon {
+      width: 36px;
+      height: 36px;
+      background: var(--pkv-accent);
+      border-radius: var(--pkv-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .logo__text {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo__text span {
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .page-content {
+      padding: 0 40px 40px;
+      max-width: var(--pkv-max-content-width);
+      margin: 0 auto;
+    }
+
+    .pkv-card {
+      width: 100%;
+      max-width: none;
+      margin-bottom: 24px;
+    }
+
+    .pkv-card:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Status Cards Grid */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .status-card {
+      background: var(--pkv-card);
+      border-radius: var(--pkv-radius-xl);
+      padding: 20px;
+      box-shadow: var(--pkv-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .status-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--pkv-shadow-md);
+    }
+
+    .status-card__count {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--pkv-text-primary);
+      line-height: 1.2;
+    }
+
+    .status-card__label {
+      font-size: var(--pkv-font-size-sm);
+      font-weight: var(--pkv-font-weight-medium);
+      color: var(--pkv-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .status-card__bar {
+      height: 4px;
+      border-radius: 2px;
+      margin-top: 4px;
+    }
+
+    .status-card--feas .status-card__bar { background: var(--pkv-status-feas); }
+    .status-card--devel .status-card__bar { background: var(--pkv-status-devel); }
+    .status-card--sales .status-card__bar { background: var(--pkv-status-sales); }
+    .status-card--onsite .status-card__bar { background: var(--pkv-status-onsite); }
+    .status-card--loaned .status-card__bar { background: var(--pkv-status-loaned); }
+
+    /* Toast Demo */
+    .toast-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toast-btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: var(--pkv-radius-lg);
+      font-family: inherit;
+      font-size: var(--pkv-font-size-base);
+      font-weight: var(--pkv-font-weight-semibold);
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.15s ease;
+    }
+
+    .toast-btn:hover { opacity: 0.9; }
+
+    .toast-btn--success { background: var(--pkv-success); }
+    .toast-btn--error { background: var(--pkv-error); }
+    .toast-btn--info { background: var(--pkv-accent); }
+
+    /* Empty State Demo */
+    .empty-state-demo {
+      border: 1px dashed var(--pkv-border);
+      border-radius: var(--pkv-radius-xl);
+      background: rgba(255, 255, 255, 0.5);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Analytics mock */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--pkv-border-light);
+      border-radius: var(--pkv-radius-lg);
+      padding: 18px;
+    }
+
+    .metric-card__value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--pkv-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-card__label {
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+      font-weight: var(--pkv-font-weight-medium);
+    }
+
+    .metric-card__change {
+      font-size: var(--pkv-font-size-xs);
+      font-weight: var(--pkv-font-weight-semibold);
+      margin-top: 6px;
+    }
+
+    .metric-card__change--up { color: var(--pkv-success); }
+    .metric-card__change--down { color: var(--pkv-error); }
+
+    /* Settings mock */
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 600px;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--pkv-border-light);
+      border-radius: var(--pkv-radius-lg);
+    }
+
+    .setting-item__info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .setting-item__label {
+      font-size: var(--pkv-font-size-base);
+      font-weight: var(--pkv-font-weight-semibold);
+      color: var(--pkv-text-primary);
+    }
+
+    .setting-item__desc {
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--pkv-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .toggle-switch--active {
+      background: var(--pkv-accent);
+    }
+
+    .toggle-switch--active::after {
+      transform: translateX(20px);
+    }
+
+    /* Chart bar mock */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bar-label {
+      width: 80px;
+      font-size: var(--pkv-font-size-sm);
+      color: var(--pkv-text-secondary);
+      font-weight: var(--pkv-font-weight-medium);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 20px;
+      background: rgba(0, 0, 0, 0.04);
+      border-radius: var(--pkv-radius-sm);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--pkv-radius-sm);
+      transition: width 0.5s ease;
+    }
+
+    .bar-value {
+      width: 40px;
+      font-size: var(--pkv-font-size-sm);
+      font-weight: var(--pkv-font-weight-semibold);
+      color: var(--pkv-text-primary);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="logo">
+      <div class="logo__icon">PV</div>
+      <div class="logo__text">PEKAT <span>VISION</span></div>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <!-- Status Cards -->
+    <div class="status-grid">
+      <div class="status-card status-card--feas">
+        <div class="status-card__count">3</div>
+        <div class="status-card__label">Feasibility</div>
+        <div class="status-card__bar"></div>
+      </div>
+      <div class="status-card status-card--devel">
+        <div class="status-card__count">3</div>
+        <div class="status-card__label">Development</div>
+        <div class="status-card__bar"></div>
+      </div>
+      <div class="status-card status-card--sales">
+        <div class="status-card__count">3</div>
+        <div class="status-card__label">Sales</div>
+        <div class="status-card__bar"></div>
+      </div>
+      <div class="status-card status-card--onsite">
+        <div class="status-card__count">1</div>
+        <div class="status-card__label">On Site</div>
+        <div class="status-card__bar"></div>
+      </div>
+      <div class="status-card status-card--loaned">
+        <div class="status-card__count">1</div>
+        <div class="status-card__label">Loaned</div>
+        <div class="status-card__bar"></div>
+      </div>
+      <div class="status-card">
+        <div class="status-card__count">12</div>
+        <div class="status-card__label">Total Items</div>
+        <div class="status-card__bar" style="background: var(--pkv-accent);"></div>
+      </div>
+    </div>
+
+    <!-- Tabs Card -->
+    <div class="pkv-card">
+      <div class="pkv-tabs" id="dashboard-tabs">
+        <div class="pkv-tabs__list" role="tablist">
+          <button class="pkv-tabs__tab pkv-tabs__tab--active" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
+          <button class="pkv-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-analytics">Analytics</button>
+          <button class="pkv-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-settings">Settings</button>
+        </div>
+
+        <!-- Overview Panel -->
+        <div class="pkv-tabs__panel pkv-tabs__panel--active" id="panel-overview" role="tabpanel">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div>
+              <h3 style="font-size: var(--pkv-font-size-md); font-weight: var(--pkv-font-weight-semibold); margin: 0 0 12px;">Recent Activity</h3>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: rgba(255,255,255,0.6); border-radius: var(--pkv-radius-md); border: 1px solid var(--pkv-border-light);">
+                  <span class="pkv-status-badge pkv-status-badge--feas" style="font-size: var(--pkv-font-size-xs);">Feasibility</span>
+                  <span style="font-size: var(--pkv-font-size-sm); color: var(--pkv-text-primary);">Industrial Camera added</span>
+                  <span style="margin-left: auto; font-size: var(--pkv-font-size-xs); color: var(--pkv-text-muted);">2h ago</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: rgba(255,255,255,0.6); border-radius: var(--pkv-radius-md); border: 1px solid var(--pkv-border-light);">
+                  <span class="pkv-status-badge pkv-status-badge--devel" style="font-size: var(--pkv-font-size-xs);">Development</span>
+                  <span style="font-size: var(--pkv-font-size-sm); color: var(--pkv-text-primary);">Laser Sensor updated</span>
+                  <span style="margin-left: auto; font-size: var(--pkv-font-size-xs); color: var(--pkv-text-muted);">5h ago</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: rgba(255,255,255,0.6); border-radius: var(--pkv-radius-md); border: 1px solid var(--pkv-border-light);">
+                  <span class="pkv-status-badge pkv-status-badge--sales" style="font-size: var(--pkv-font-size-xs);">Sales</span>
+                  <span style="font-size: var(--pkv-font-size-sm); color: var(--pkv-text-primary);">Vision License renewed</span>
+                  <span style="margin-left: auto; font-size: var(--pkv-font-size-xs); color: var(--pkv-text-muted);">1d ago</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 style="font-size: var(--pkv-font-size-md); font-weight: var(--pkv-font-weight-semibold); margin: 0 0 12px;">Equipment by Type</h3>
+              <div class="bar-chart">
+                <div class="bar-row">
+                  <div class="bar-label">Hardware</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 75%; background: var(--pkv-accent);"></div>
+                  </div>
+                  <div class="bar-value">9</div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label">Software</div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 25%; background: var(--pkv-status-sales);"></div>
+                  </div>
+                  <div class="bar-value">3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State Demo -->
+          <hr style="border: none; border-top: 1px solid var(--pkv-border-light); margin: 24px 0;">
+          <h3 style="font-size: var(--pkv-font-size-md); font-weight: var(--pkv-font-weight-semibold); margin: 0 0 12px;">Empty State Demo</h3>
+          <div class="empty-state-demo">
+            <div class="pkv-empty-state">
+              <div class="pkv-empty-state__icon">&#128230;</div>
+              <div class="pkv-empty-state__title">No archived items</div>
+              <div class="pkv-empty-state__desc">
+                Archived equipment will appear here. Items are automatically archived 30 days after their return date.
+              </div>
+              <div class="pkv-empty-state__action">
+                <button class="pkv-button pkv-button--primary">View Active Items</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div class="pkv-tabs__panel" id="panel-analytics" role="tabpanel">
+          <div class="analytics-grid">
+            <div class="metric-card">
+              <div class="metric-card__value">12</div>
+              <div class="metric-card__label">Total Equipment</div>
+              <div class="metric-card__change metric-card__change--up">+2 this month</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card__value">87%</div>
+              <div class="metric-card__label">Utilization Rate</div>
+              <div class="metric-card__change metric-card__change--up">+5% vs last month</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card__value">4.2d</div>
+              <div class="metric-card__label">Avg. Turnaround</div>
+              <div class="metric-card__change metric-card__change--down">+0.3d vs last month</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-card__value">98%</div>
+              <div class="metric-card__label">On-Time Return</div>
+              <div class="metric-card__change metric-card__change--up">+1% vs last month</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: var(--pkv-font-size-md); font-weight: var(--pkv-font-weight-semibold); margin: 24px 0 12px;">Status Distribution</h3>
+          <div class="bar-chart" style="max-width: 500px;">
+            <div class="bar-row">
+              <div class="bar-label">Feasibility</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 25%; background: var(--pkv-status-feas);"></div>
+              </div>
+              <div class="bar-value">3</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Development</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 25%; background: var(--pkv-status-devel);"></div>
+              </div>
+              <div class="bar-value">3</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Sales</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 25%; background: var(--pkv-status-sales);"></div>
+              </div>
+              <div class="bar-value">3</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">On Site</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 8%; background: var(--pkv-status-onsite);"></div>
+              </div>
+              <div class="bar-value">1</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Loaned</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 8%; background: var(--pkv-status-loaned);"></div>
+              </div>
+              <div class="bar-value">1</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Customer</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 8%; background: #e69138;"></div>
+              </div>
+              <div class="bar-value">1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="pkv-tabs__panel" id="panel-settings" role="tabpanel">
+          <h3 style="font-size: var(--pkv-font-size-md); font-weight: var(--pkv-font-weight-semibold); margin: 0 0 16px;">System Settings</h3>
+          <div class="settings-list">
+            <div class="setting-item">
+              <div class="setting-item__info">
+                <div class="setting-item__label">Email Notifications</div>
+                <div class="setting-item__desc">Receive alerts when equipment status changes</div>
+              </div>
+              <div class="toggle-switch toggle-switch--active" data-setting="email"></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-item__info">
+                <div class="setting-item__label">Auto-Archive</div>
+                <div class="setting-item__desc">Automatically archive returned items after 30 days</div>
+              </div>
+              <div class="toggle-switch toggle-switch--active" data-setting="archive"></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-item__info">
+                <div class="setting-item__label">Maintenance Reminders</div>
+                <div class="setting-item__desc">Get reminded before scheduled maintenance dates</div>
+              </div>
+              <div class="toggle-switch" data-setting="maintenance"></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-item__info">
+                <div class="setting-item__label">Dark Mode</div>
+                <div class="setting-item__desc">Use dark theme across the application</div>
+              </div>
+              <div class="toggle-switch" data-setting="darkmode"></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-item__info">
+                <div class="setting-item__label">API Access</div>
+                <div class="setting-item__desc">Enable external API integrations</div>
+              </div>
+              <div class="toggle-switch toggle-switch--active" data-setting="api"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Demo Card -->
+    <div class="pkv-card">
+      <div class="pkv-card__header">
+        <div>
+          <h2 class="pkv-card__title">Toast Notifications</h2>
+          <p class="pkv-card__note">Demonstration of the toast alert component with different types.</p>
+        </div>
+      </div>
+      <div class="toast-demo">
+        <button class="toast-btn toast-btn--success" id="btn-success">Show Success</button>
+        <button class="toast-btn toast-btn--error" id="btn-error">Show Error</button>
+        <button class="toast-btn toast-btn--info" id="btn-info">Show Info</button>
+        <button class="toast-btn" style="background: var(--pkv-text-muted);" id="btn-persistent">Show Persistent</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module">
+    import { PkvTabs } from '../../components/vanilla/tabs/tabs.js';
+    import { PkvToast } from '../../components/vanilla/toast-alert/toast-alert.js';
+
+    // Tabs
+    new PkvTabs(document.getElementById('dashboard-tabs'));
+
+    // Toast triggers
+    document.getElementById('btn-success').addEventListener('click', () => {
+      PkvToast.success('Equipment successfully added to the log.');
+    });
+
+    document.getElementById('btn-error').addEventListener('click', () => {
+      PkvToast.error('Failed to update equipment status. Please try again.');
+    });
+
+    document.getElementById('btn-info').addEventListener('click', () => {
+      PkvToast.info('3 items are due for return this week.');
+    });
+
+    document.getElementById('btn-persistent').addEventListener('click', () => {
+      PkvToast.show('This toast will stay until you close it.', 'info', 0);
+    });
+
+    // Toggle switches
+    document.querySelectorAll('.toggle-switch').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('toggle-switch--active');
+        const setting = toggle.dataset.setting;
+        const isActive = toggle.classList.contains('toggle-switch--active');
+        console.log(`Setting ${setting} changed to ${isActive}`);
+      });
+    });
+  </script>
+
+</body>
+</html>

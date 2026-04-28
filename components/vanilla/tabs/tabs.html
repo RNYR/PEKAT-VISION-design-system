@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Tabs Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tabs.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(247, 250, 253);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--pkv-text-primary);
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .variant-group h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pkv-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Tabs Component</h1>
+    <p style="font-size: 13px; color: var(--pkv-text-secondary); margin: 0 0 24px;">
+      A self-contained tabs component for dashboards and admin panels.
+    </p>
+
+    <div class="variant-group">
+      <h3>Default Tabs</h3>
+      <div class="pkv-tabs" id="demo-tabs">
+        <div class="pkv-tabs__list" role="tablist">
+          <button class="pkv-tabs__tab pkv-tabs__tab--active" role="tab" aria-selected="true" aria-controls="panel-1">Dashboard</button>
+          <button class="pkv-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-2">Settings</button>
+          <button class="pkv-tabs__tab" role="tab" aria-selected="false" aria-controls="panel-3">Activity</button>
+        </div>
+        <div class="pkv-tabs__panel pkv-tabs__panel--active" id="panel-1" role="tabpanel">
+          <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 12px;">Dashboard</h2>
+          <p style="margin: 0; color: var(--pkv-text-secondary); line-height: 1.5;">
+            Welcome to your dashboard. Here you can see an overview of your projects, recent activity, and key metrics at a glance.
+          </p>
+        </div>
+        <div class="pkv-tabs__panel" id="panel-2" role="tabpanel">
+          <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 12px;">Settings</h2>
+          <p style="margin: 0; color: var(--pkv-text-secondary); line-height: 1.5;">
+            Configure your preferences, manage integrations, and customize your workspace to fit your workflow.
+          </p>
+        </div>
+        <div class="pkv-tabs__panel" id="panel-3" role="tabpanel">
+          <h2 style="font-size: 18px; font-weight: 600; margin: 0 0 12px;">Activity</h2>
+          <p style="margin: 0; color: var(--pkv-text-secondary); line-height: 1.5;">
+            Review your recent actions, system events, and audit logs. Keep track of changes across your team.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PkvTabs } from './tabs.js';
+
+    const tabs = new PkvTabs(document.getElementById('demo-tabs'));
+
+    // Log active tab changes for demo purposes
+    document.querySelectorAll('.pkv-tabs__tab').forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        console.log('Switched to tab', tabs.getActiveIndex());
+      });
+    });
+  </script>
+</body>
+</html>

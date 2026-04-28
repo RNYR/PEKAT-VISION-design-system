@@ -1,0 +1,70 @@
+/**
+ * PEKAT VISION Design System — Pagination Component Styles
+ * =========================================================
+ */
+
+@import url('../../../tokens/tokens.css');
+
+.pkv-pagination {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pkv-pagination__left,
+.pkv-pagination__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pkv-pagination__label,
+.pkv-pagination__info {
+  font-size: var(--pkv-font-size-base);
+  color: var(--pkv-text-primary);
+  font-weight: var(--pkv-font-weight-medium);
+}
+
+.pkv-pagination__controls,
+.pkv-pagination__numbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pkv-pagination__btn {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: var(--pkv-text-primary);
+  border-radius: var(--pkv-radius-lg);
+  padding: 9px 12px;
+  font-family: var(--pkv-font-family);
+  font-size: var(--pkv-font-size-base);
+  font-weight: var(--pkv-font-weight-medium);
+  cursor: pointer;
+  min-width: 36px;
+  text-align: center;
+}
+
+.pkv-pagination__btn--active {
+  background: var(--pkv-accent);
+  color: #fff;
+  border-color: var(--pkv-accent);
+}
+
+.pkv-pagination__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pkv-pagination__ellipsis {
+  padding: 0 4px;
+  font-size: var(--pkv-font-size-base);
+  color: var(--pkv-text-secondary);
+  font-weight: var(--pkv-font-weight-semibold);
+}

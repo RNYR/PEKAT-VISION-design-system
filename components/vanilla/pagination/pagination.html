@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEKAT VISION — Pagination Component</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pagination.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: rgb(247, 250, 253);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--pkv-text-primary);
+    }
+    .preview-container {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .variant-group h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pkv-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .variant-group p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--pkv-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Pagination Component</h1>
+    <p style="font-size: 13px; color: var(--pkv-text-muted); margin: 0 0 24px;">
+      A self-contained pagination bar with page size selector, info text, and smart ellipsis.
+    </p>
+
+    <div class="variant-group">
+      <h3>Default (many pages — ellipsis visible)</h3>
+      <p>Page 7 of 20, 25 items per page, 487 total items</p>
+      <div id="pagination-default"></div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Few pages (no ellipsis)</h3>
+      <p>Page 2 of 5, 10 items per page, 48 total items</p>
+      <div id="pagination-few"></div>
+    </div>
+
+    <div class="variant-group">
+      <h3>First page (prev disabled)</h3>
+      <p>Page 1 of 8, 50 items per page, 387 total items</p>
+      <div id="pagination-first"></div>
+    </div>
+
+    <div class="variant-group">
+      <h3>Last page (next disabled)</h3>
+      <p>Page 8 of 8, 50 items per page, 387 total items</p>
+      <div id="pagination-last"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PkvPagination } from './pagination.js';
+
+    // Default — many pages with ellipsis
+    new PkvPagination(document.getElementById('pagination-default'), {
+      currentPage: 7,
+      pageSize: 25,
+      totalItems: 487,
+      pageSizeOptions: [10, 25, 50, 100],
+      onPageChange: (page) => console.log('Page changed to:', page),
+      onPageSizeChange: (size) => console.log('Page size changed to:', size)
+    });
+
+    // Few pages — no ellipsis needed
+    new PkvPagination(document.getElementById('pagination-few'), {
+      currentPage: 2,
+      pageSize: 10,
+      totalItems: 48,
+      pageSizeOptions: [10, 25, 50],
+      onPageChange: (page) => console.log('Few pages — page:', page),
+      onPageSizeChange: (size) => console.log('Few pages — size:', size)
+    });
+
+    // First page — prev disabled
+    new PkvPagination(document.getElementById('pagination-first'), {
+      currentPage: 1,
+      pageSize: 50,
+      totalItems: 387,
+      pageSizeOptions: [10, 25, 50, 100],
+      onPageChange: (page) => console.log('First page — page:', page),
+      onPageSizeChange: (size) => console.log('First page — size:', size)
+    });
+
+    // Last page — next disabled
+    new PkvPagination(document.getElementById('pagination-last'), {
+      currentPage: 8,
+      pageSize: 50,
+      totalItems: 387,
+      pageSizeOptions: [10, 25, 50, 100],
+      onPageChange: (page) => console.log('Last page — page:', page),
+      onPageSizeChange: (size) => console.log('Last page — size:', size)
+    });
+  </script>
+</body>
+</html>

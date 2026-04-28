@@ -1,0 +1,19 @@
+@import url('../tokens/tokens.css');
+
+/* ========================================
+   COLOR UTILITIES
+   ======================================== */
+
+/* Backgrounds */
+.pkv-bg-brand { background-color: var(--pkv-bg); }
+.pkv-bg-card { background-color: var(--pkv-card); }
+.pkv-bg-accent { background-color: var(--pkv-accent); }
+
+/* Text */
+.pkv-text-brand { color: var(--pkv-bg); }
+.pkv-text-secondary { color: var(--pkv-text-secondary); }
+.pkv-text-muted { color: var(--pkv-text-muted); }
+
+/* Borders */
+.pkv-border-default { border: 1px solid var(--pkv-border); }
+.pkv-border-light { border: 1px solid var(--pkv-border-light); }

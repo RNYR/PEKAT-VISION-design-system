@@ -1,0 +1,71 @@
+@import url('../../../tokens/tokens.css');
+
+.pkv-card {
+  width: min(var(--pkv-max-content-width), 100%);
+  margin: 0 auto;
+  background: var(--pkv-card);
+  padding: var(--pkv-space-4xl);
+  border-radius: var(--pkv-radius-2xl);
+  box-shadow: var(--pkv-shadow-xl);
+}
+
+/* Buffer variant — for light backgrounds */
+.pkv-card--buffer {
+  padding: var(--pkv-space-2xl);
+  background: rgba(10, 153, 209, 0.08);
+  border: 1px dashed rgba(10, 153, 209, 0.35);
+  box-shadow: none;
+}
+
+/* Buffer variant — for dark backgrounds */
+.pkv-card--buffer-dark {
+  padding: var(--pkv-space-2xl);
+  background: rgba(10, 153, 209, 0.15);
+  border: 1px dashed rgba(10, 153, 209, 0.5);
+  box-shadow: none;
+  color: #fff;
+}
+
+.pkv-card--buffer-dark,
+.pkv-card--buffer-dark * {
+  color: #fff !important;
+}
+
+.pkv-card--buffer-dark .pkv-button--secondary,
+.pkv-card--buffer-dark .pkv-button--subtle {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.pkv-card--buffer-dark .pkv-button--secondary:hover:not(:disabled),
+.pkv-card--buffer-dark .pkv-button--subtle:hover:not(:disabled) {
+  background: rgba(255,255,255,0.2);
+}
+
+.pkv-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.pkv-card__title {
+  margin: 0 0 12px 0;
+  font-size: var(--pkv-font-size-md);
+  font-weight: var(--pkv-font-weight-semibold);
+  color: var(--pkv-text-primary);
+}
+
+.pkv-card__note {
+  margin: 0 0 14px 0;
+  font-size: var(--pkv-font-size-sm);
+  color: var(--pkv-text-secondary);
+}
+
+.pkv-card__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
